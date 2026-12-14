@@ -1,0 +1,11 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ContourMenu — exemplo básico</title><style>body{font:14px system-ui;margin:28px;background:#f5f8f5;color:#38503e}main{display:flex;gap:28px;align-items:start;flex-wrap:wrap}#menu{border:1px solid #dfe8dd;border-radius:10px;overflow:hidden;background:white}article{max-width:420px;padding:15px}h1{font-size:22px}</style><h1>Minha documentação</h1><main><div id="menu"></div><article><h2 id="page">Visão geral</h2><p>A seleção emite um evento que a aplicação usa para abrir a página correspondente.</p><p>Passe o mouse nos grupos para conferir o recorte junto à linha.</p></article></main><script src="../dist/contour-menu.js"></script><script>
+const menu=new ContourMenu('#menu',{
+  sections:[
+    {id:'start',title:'COMECE AQUI',items:[{id:'overview',label:'Visão geral'},{id:'setup',label:'Instalação'}]},
+    {id:'library',title:'BIBLIOTECA',items:[{id:'components',label:'Componentes',children:[{id:'actions',label:'Ações e comandos',children:[{id:'button',label:'Botões'},{id:'links',label:'Links'}]},{id:'forms',label:'Formulários',badge:'Novo'}]}]}
+  ],
+  selectedId:'overview',expandedIds:['components','actions'],
+  appearance:{style:'curve',side:'both',texture:'micro',surfaceEnds:'follow',motion:'smooth'}
+});
+menu.on('select',({item})=>{document.getElementById('page').textContent=item?.label||'Escolha uma página'});
+</script></html>

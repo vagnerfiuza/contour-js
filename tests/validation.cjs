@@ -1,0 +1,27 @@
+'use strict';
+const assert=require('node:assert/strict');
+const ContourMenu=require('../dist/contour-menu.js');
+assert.equal(ContourMenu.version,require('../package.json').version);
+assert.equal(ContourMenu.styles.length,12);
+assert.equal(ContourMenu.textures.length,16);
+const sections=[{id:'main',title:'Exemplo',items:[{id:'one',label:'Um'}]}];
+const validated=ContourMenu.validateSections(sections);
+validated[0].items[0].label='Outro';
+assert.equal(sections[0].items[0].label,'Um');
+assert.throws(()=>ContourMenu.validateSections([{id:'s',title:'S',items:[{id:'x',label:'X'},{id:'x',label:'Y'}]}]));
+assert.throws(()=>ContourMenu.validateSections([{id:'s',title:'S',items:[{id:'bad"id',label:'X'}]}]));
+assert.throws(()=>ContourMenu.validateAppearance({style:'unknown'}));
+assert.throws(()=>ContourMenu.validateAppearance({colors:{active:'red;display:none'}}));
+assert.throws(()=>ContourMenu.validateAppearance({colors:'#123456'}),/colors/);
+const theme=ContourMenu.validateAppearance({colors:{active:'#123456'},style:'curve'});
+assert.equal(theme.colors.active,'#123456');
+assert.equal(theme.colors.canvas,ContourMenu.defaults.colors.canvas);
+const malicious=ContourMenu.validateSections([{id:'safe',title:'Texto',items:[{id:'plain',label:'<script>alert(1)</script>'}]}]);
+assert.equal(malicious[0].items[0].label,'<script>alert(1)</script>');
+assert.throws(()=>new ContourMenu('#menu',{sections}),/DOM/);
+import('../dist/contour-menu.mjs').then(esm=>{
+  assert.equal(esm.default,esm.ContourMenu);
+  assert.equal(esm.default.version,ContourMenu.version);
+  assert.equal(esm.default.styles.length,ContourMenu.styles.length);
+  console.log('PASS: CommonJS, ESM, validação, isolamento de dados e entrada segura.');
+}).catch(error=>{console.error(error);process.exit(1)});

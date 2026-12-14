@@ -1,0 +1,46 @@
+{
+  "name": "contour-menu-sdk",
+  "version": "1.0.1",
+  "description": "Menus hierárquicos desenhados por uma linha contínua que acompanha o recuo dos itens. Sem dependências.",
+  "license": "MIT",
+  "author": "Vagner Fiuza (https://github.com/vagnerfiuza)",
+  "homepage": "https://vagnerfiuza.github.io/contour-js/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vagnerfiuza/contour-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vagnerfiuza/contour-js/issues"
+  },
+  "keywords": [
+    "menu",
+    "sidebar",
+    "navigation",
+    "tree",
+    "svg",
+    "vanilla-js",
+    "no-dependencies"
+  ],
+  "main": "./dist/contour-menu.js",
+  "module": "./dist/contour-menu.mjs",
+  "types": "./dist/contour-menu.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/contour-menu.d.ts",
+      "import": "./dist/contour-menu.mjs",
+      "require": "./dist/contour-menu.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build-esm.mjs",
+    "build:site": "node scripts/build-site.mjs",
+    "test": "node scripts/build-esm.mjs --check && node tests/validation.cjs"
+  }
+}
