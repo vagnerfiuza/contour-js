@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-labelledby="dg-title dg-desc" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title id="dg-title">Como o Contour funciona</title>
+  <desc id="dg-desc">Você descreve o menu em JSON. A SDK valida os dados, mede a posição de cada item e desenha três camadas SVG: a superfície com fundos e texturas, a camada de interação com seleção e hover, e a linha contínua. Eventos como select e toggle voltam para a sua aplicação.</desc>
+  <defs>
+    <linearGradient id="dg-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c1c17"/>
+      <stop offset="1" stop-color="#12302a"/>
+    </linearGradient>
+    <radialGradient id="dg-glow" cx=".72" cy=".42" r=".55">
+      <stop offset="0" stop-color="#2fb487" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#2fb487" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dg-line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5fd0a5"/>
+      <stop offset="1" stop-color="#b6f0d6"/>
+    </linearGradient>
+    <pattern id="dg-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1.2" cy="1.2" r="1.2" fill="#ffffff" opacity=".07"/>
+    </pattern>
+    <pattern id="dg-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0V7" stroke="#7be0b8" stroke-width="1.4" opacity=".35"/>
+    </pattern>
+    <filter id="dg-soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <marker id="dg-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#b6f0d6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <!-- Um menu em miniatura, desenhado no espaço local de cada camada (220 × 150). -->
+    <path id="dg-guide" d="M20 12 V36 Q20 42 26 42 H28 Q34 42 34 48 V58 Q34 64 40 64 H42 Q48 64 48 70 V92 Q48 98 42 98 H40 Q34 98 34 104 V124 Q34 132 42 132 H58"/>
+    <clipPath id="dg-inner"><path d="M20 12 V36 Q20 42 26 42 H28 Q34 42 34 48 V58 Q34 64 40 64 H42 Q48 64 48 70 V92 Q48 98 42 98 H40 Q34 98 34 104 V150 H220 V12 Z"/></clipPath>
+    <clipPath id="dg-outer"><path d="M20 12 V36 Q20 42 26 42 H28 Q34 42 34 48 V58 Q34 64 40 64 H42 Q48 64 48 70 V92 Q48 98 42 98 H40 Q34 98 34 104 V132 H0 V12 Z"/></clipPath>
+  </defs>
+
+  <!-- Fundo -->
+  <rect width="1280" height="640" rx="28" fill="url(#dg-bg)"/>
+  <rect width="1280" height="640" rx="28" fill="url(#dg-dots)"/>
+  <rect width="1280" height="640" rx="28" fill="url(#dg-glow)"/>
+
+  <!-- Títulos das colunas -->
+  <g font-size="12" font-weight="600" letter-spacing="1.6" fill="#8fb3a5">
+    <text x="56" y="78">01 · VOCÊ DESCREVE</text>
+    <text x="456" y="78">02 · A SDK PROCESSA</text>
+    <text x="800" y="78">03 · TRÊS CAMADAS, UM CONTORNO</text>
+  </g>
+  <g font-size="22" font-weight="500" fill="#eef7f2" letter-spacing="-.3">
+    <text x="56" y="110">Conteúdo em JSON</text>
+    <text x="456" y="110">Valida, mede, desenha</text>
+    <text x="800" y="110">SVG sobre botões nativos</text>
+  </g>
+
+  <!-- 01 · Cartão de código -->
+  <g transform="translate(56 148)">
+    <rect width="332" height="318" rx="18" fill="#0f241e" stroke="#25483d"/>
+    <circle cx="22" cy="22" r="4.5" fill="#2c5246"/>
+    <circle cx="38" cy="22" r="4.5" fill="#2c5246"/>
+    <circle cx="54" cy="22" r="4.5" fill="#2c5246"/>
+    <text x="310" y="26" text-anchor="end" font-size="11" fill="#6f8f83" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">menu.js</text>
+    <line x1="0" y1="44" x2="332" y2="44" stroke="#1f3d33"/>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" fill="#6f8f83">
+      <text x="22" y="76"><tspan fill="#9fd8c0">sections</tspan>: [{</text>
+      <text x="38.3" y="100"><tspan fill="#9fd8c0">title</tspan>: <tspan fill="#f3c98b">'GUIAS'</tspan>,</text>
+      <text x="38.3" y="124"><tspan fill="#9fd8c0">items</tspan>: [</text>
+      <text x="54.5" y="148">{ <tspan fill="#9fd8c0">label</tspan>: <tspan fill="#f3c98b">'Introdução'</tspan> },</text>
+      <text x="54.5" y="172">{ <tspan fill="#9fd8c0">label</tspan>: <tspan fill="#f3c98b">'Componentes'</tspan>,</text>
+      <text x="70.8" y="196"><tspan fill="#9fd8c0">children</tspan>: [</text>
+      <text x="87.0" y="220">{ <tspan fill="#9fd8c0">label</tspan>: <tspan fill="#f3c98b">'Botões'</tspan> },</text>
+      <text x="87.0" y="244">{ <tspan fill="#9fd8c0">label</tspan>: <tspan fill="#f3c98b">'Links'</tspan> }</text>
+      <text x="70.8" y="268">] }</text>
+      <text x="38.3" y="292">] }]</text>
+    </g>
+  </g>
+
+  <!-- Conector 01 → 02 -->
+  <path d="M388 306 H432" fill="none" stroke="#7be0b8" stroke-width="2" stroke-linecap="round" marker-end="url(#dg-arrow)"/>
+
+  <!-- 02 · Etapas -->
+  <g>
+    <path d="M446 206 V406 M446 206 H466 M446 306 H466 M446 406 H466" fill="none" stroke="#3f7a66" stroke-width="1.5"/>
+    <g transform="translate(466 168)">
+      <rect width="260" height="76" rx="16" fill="#132c25" stroke="#2a5144"/>
+      <text x="22" y="32" font-size="16" font-weight="600" fill="#eef7f2">Valida</text>
+      <text x="22" y="55" font-size="13" fill="#8fb3a5">ids únicos, limites e cores #RRGGBB</text>
+    </g>
+    <g transform="translate(466 268)">
+      <rect width="260" height="76" rx="16" fill="#163a30" stroke="#5fd0a5" stroke-opacity=".7"/>
+      <text x="22" y="32" font-size="16" font-weight="600" fill="#eef7f2">Mede</text>
+      <text x="22" y="55" font-size="13" fill="#a9cfc0">altura e recuo de cada item visível</text>
+    </g>
+    <g transform="translate(466 368)">
+      <rect width="260" height="76" rx="16" fill="#132c25" stroke="#2a5144"/>
+      <text x="22" y="32" font-size="16" font-weight="600" fill="#eef7f2">Desenha</text>
+      <text x="22" y="55" font-size="13" fill="#8fb3a5">um único caminho, sem quebras</text>
+    </g>
+    <circle cx="446" cy="206" r="3.5" fill="#5fd0a5"/>
+    <circle cx="446" cy="306" r="3.5" fill="#5fd0a5"/>
+    <circle cx="446" cy="406" r="3.5" fill="#5fd0a5"/>
+  </g>
+
+  <!-- Conector 02 → 03 -->
+  <path d="M726 306 H744 Q754 306 754 296 V272 Q754 262 764 262 H786" fill="none" stroke="url(#dg-line)" stroke-width="2" stroke-linecap="round" marker-end="url(#dg-arrow)"/>
+
+  <!-- 03 · Pilha isométrica de camadas -->
+  <g>
+    <!-- Eixos que unem as camadas -->
+    <g stroke="#5fd0a5" stroke-opacity=".28" stroke-dasharray="3 5">
+      <line x1="800" y1="225" x2="800" y2="425"/>
+      <line x1="1120" y1="260" x2="1120" y2="460"/>
+      <line x1="990.6" y1="335" x2="990.6" y2="535"/>
+    </g>
+
+    <!-- Camada inferior: superfície -->
+    <g transform="matrix(.866 .5 -.866 .5 930 350)">
+      <rect width="220" height="150" rx="10" fill="#173a30" stroke="#2f5a4c"/>
+      <g clip-path="url(#dg-outer)"><rect width="220" height="150" fill="#24594a"/><rect width="220" height="150" fill="url(#dg-hatch)"/></g>
+      <g clip-path="url(#dg-inner)"><rect x="0" y="0" width="220" height="150" rx="10" fill="#5fd0a5" opacity=".08"/></g>
+    </g>
+
+    <!-- Camada do meio: interação -->
+    <g transform="matrix(.866 .5 -.866 .5 930 250)">
+      <rect width="220" height="150" rx="10" fill="#ffffff" fill-opacity=".035" stroke="#2f5a4c"/>
+      <g clip-path="url(#dg-inner)">
+        <rect x="0" y="66" width="220" height="24" rx="6" fill="#5fd0a5" opacity=".55"/>
+        <rect x="0" y="44" width="220" height="20" rx="6" fill="#5fd0a5" opacity=".16"/>
+      </g>
+    </g>
+
+    <!-- Camada superior: linha contínua e rótulos -->
+    <g transform="matrix(.866 .5 -.866 .5 930 150)">
+      <rect width="220" height="150" rx="10" fill="#ffffff" fill-opacity=".045" stroke="#3b6f5e"/>
+      <g fill="#cfe7dc" opacity=".55">
+        <rect x="30" y="20" width="70" height="6" rx="3"/>
+        <rect x="44" y="50" width="86" height="6" rx="3"/>
+        <rect x="58" y="74" width="62" height="6" rx="3" fill="#b6f0d6" opacity="1"/>
+        <rect x="44" y="110" width="78" height="6" rx="3"/>
+      </g>
+      <use href="#dg-guide" fill="none" stroke="#5fd0a5" stroke-width="7" opacity=".35" filter="url(#dg-soft)"/>
+      <use href="#dg-guide" fill="none" stroke="url(#dg-line)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Rótulos das camadas -->
+    <g font-size="13">
+      <path d="M1120 260 H1140" stroke="#5fd0a5" stroke-opacity=".6"/>
+      <circle cx="1120" cy="260" r="3" fill="#b6f0d6"/>
+      <text x="1148" y="256" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#b6f0d6">.ct-guide</text>
+      <text x="1148" y="274" fill="#a9cfc0">linha contínua</text>
+
+      <path d="M1120 360 H1140" stroke="#5fd0a5" stroke-opacity=".6"/>
+      <circle cx="1120" cy="360" r="3" fill="#b6f0d6"/>
+      <text x="1148" y="356" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#b6f0d6">.ct-interaction</text>
+      <text x="1148" y="374" fill="#a9cfc0">seleção e hover</text>
+      <text x="1148" y="391" fill="#a9cfc0">no mesmo recorte</text>
+
+      <path d="M1120 460 H1140" stroke="#5fd0a5" stroke-opacity=".6"/>
+      <circle cx="1120" cy="460" r="3" fill="#b6f0d6"/>
+      <text x="1148" y="456" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#b6f0d6">.ct-surface</text>
+      <text x="1148" y="474" fill="#a9cfc0">fundos e texturas</text>
+    </g>
+  </g>
+
+  <!-- Faixa inferior: eventos de volta para a aplicação -->
+  <g transform="translate(56 548)">
+    <line x1="0" y1="0" x2="1168" y2="0" stroke="#24453a"/>
+    <text x="0" y="40" font-size="13" font-weight="600" letter-spacing="1.4" fill="#8fb3a5">DE VOLTA PARA O SEU APP</text>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">
+      <g transform="translate(232 18)"><rect width="84" height="32" rx="16" fill="#163a30" stroke="#2f5a4c"/><text x="42" y="21" text-anchor="middle" fill="#d8f3e7">select</text></g>
+      <g transform="translate(326 18)"><rect width="84" height="32" rx="16" fill="#163a30" stroke="#2f5a4c"/><text x="42" y="21" text-anchor="middle" fill="#d8f3e7">toggle</text></g>
+      <g transform="translate(420 18)"><rect width="74" height="32" rx="16" fill="#163a30" stroke="#2f5a4c"/><text x="37" y="21" text-anchor="middle" fill="#d8f3e7">hover</text></g>
+      <g transform="translate(504 18)"><rect width="84" height="32" rx="16" fill="#163a30" stroke="#2f5a4c"/><text x="42" y="21" text-anchor="middle" fill="#d8f3e7">layout</text></g>
+    </g>
+    <path d="M606 34 H660" stroke="#7be0b8" stroke-width="2" stroke-linecap="round" marker-end="url(#dg-arrow)"/>
+    <text x="676" y="39" font-size="14" fill="#cfe7dc">rotas, URL e conteúdo continuam sob o seu controle</text>
+  </g>
+</svg>
