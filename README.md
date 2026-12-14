@@ -1,17 +1,19 @@
 # Contour.js
 
-Menus hierárquicos desenhados por uma linha só. O traço acompanha o recuo de cada item, desce quando um grupo abre e volta quando fecha. Seleção e hover usam o mesmo recorte da linha, então o destaque nunca "vaza" para fora do contorno.
+Hierarchical menus drawn by a single line. The stroke follows the indent of every item, steps down when a group opens and comes back when it closes. Selection and hover use the same clip as the line, so the highlight never spills outside the contour.
 
-É JavaScript puro, sem dependências, com tipos TypeScript. Licença MIT.
+Plain JavaScript, no dependencies, with TypeScript types. MIT license.
 
-**Site e Studio:** https://vagnerfiuza.github.io/contour-js/  
-**Documentação:** https://vagnerfiuza.github.io/contour-js/docs.html (o menu de lá é o próprio Contour, com um estilo sorteado a cada visita)
+**Site and Studio:** https://vagnerfiuza.github.io/contour-js/?lang=en  
+**Docs:** https://vagnerfiuza.github.io/contour-js/docs.html?lang=en (the menu there is Contour itself, with a random style on every visit)
 
-![Como o Contour funciona: JSON entra, a SDK valida, mede e desenha três camadas SVG](site/assets/diagram.svg)
+The site is available in English and Portuguese, with a light, dark or system theme.
 
-## Uso rápido
+![How Contour works: JSON goes in, the SDK validates, measures and draws three SVG layers](site/assets/diagram.en.svg)
 
-A forma mais simples é carregar o script e apontar para um elemento:
+## Quick start
+
+The simplest way is to load the script and point it at an element:
 
 ```html
 <div id="menu"></div>
@@ -20,42 +22,42 @@ A forma mais simples é carregar o script e apontar para um elemento:
   const menu = new ContourMenu('#menu', {
     sections: [
       {
-        id: 'inicio',
-        title: 'COMECE AQUI',
-        items: [{ id: 'visao', label: 'Visão geral' }]
+        id: 'start',
+        title: 'GET STARTED',
+        items: [{ id: 'overview', label: 'Overview' }]
       },
       {
-        id: 'biblioteca',
-        title: 'BIBLIOTECA',
+        id: 'library',
+        title: 'LIBRARY',
         items: [{
-          id: 'componentes',
-          label: 'Componentes',
+          id: 'components',
+          label: 'Components',
           children: [
-            { id: 'botoes', label: 'Botões' },
-            { id: 'formularios', label: 'Formulários', badge: 'Novo' }
+            { id: 'buttons', label: 'Buttons' },
+            { id: 'forms', label: 'Forms', badge: 'New' }
           ]
         }]
       }
     ],
-    selectedId: 'visao',
-    expandedIds: ['componentes'],
+    selectedId: 'overview',
+    expandedIds: ['components'],
     appearance: { style: 'curve', side: 'both', texture: 'micro' }
   });
 
   menu.on('select', ({ id, item }) => {
-    // aqui você troca de página, atualiza a URL etc.
+    // switch pages, update the URL, etc.
     console.log(id, item?.label);
   });
 </script>
 ```
 
-Em produção, troque `@main` por uma tag ou um commit, para não receber mudanças sem querer.
+In production, replace `@main` with a tag or a commit so you don't pick up changes by accident.
 
-O componente cuida só do menu. Roteamento, URL e carregamento de conteúdo ficam com a sua aplicação, ligados pelo evento `select`.
+The component only takes care of the menu. Routing, URLs and loading content stay with your application, wired through the `select` event.
 
-### Com npm
+### With npm
 
-O pacote ainda não está publicado no registro do npm, mas dá para instalar direto do GitHub:
+The package isn't on the npm registry yet, but you can install it straight from GitHub:
 
 ```sh
 npm install github:vagnerfiuza/contour-js
@@ -65,23 +67,23 @@ npm install github:vagnerfiuza/contour-js
 import ContourMenu, { type MenuSection } from 'contour-menu-sdk';
 
 const sections: MenuSection[] = [
-  { id: 'inicio', title: 'Início', items: [{ id: 'home', label: 'Home' }] }
+  { id: 'start', title: 'Start', items: [{ id: 'home', label: 'Home' }] }
 ];
 
 const menu = new ContourMenu('#menu', { sections });
 ```
 
-Também funciona copiando os arquivos de `dist/` para o seu projeto:
+Copying the files from `dist/` into your project works too:
 
-| Arquivo | Para quê |
+| File | What for |
 |---|---|
-| `dist/contour-menu.js` | Script clássico (global `ContourMenu`) e CommonJS |
-| `dist/contour-menu.mjs` | Módulo ES, com export default e nomeado |
-| `dist/contour-menu.d.ts` | Tipos |
+| `dist/contour-menu.js` | Classic script (global `ContourMenu`) and CommonJS |
+| `dist/contour-menu.mjs` | ES module, with default and named exports |
+| `dist/contour-menu.d.ts` | Types |
 
-O CSS vem dentro da SDK e é injetado uma única vez no documento (ou no shadow root, se for o caso). Todas as classes usam o prefixo `ct-`.
+The CSS ships inside the SDK and is injected once per document (or per shadow root, when that applies). Every class uses the `ct-` prefix.
 
-## Conteúdo
+## Content
 
 ```ts
 type MenuSection = { id: string; title: string; items: MenuItem[] };
@@ -90,24 +92,24 @@ type MenuItem = {
   label: string;
   children?: MenuItem[];
   badge?: string;
-  isNew?: boolean; // atalho para o badge "Novo"
+  isNew?: boolean; // shows a badge; its default text is "Novo", set `badge` to change it
 };
 ```
 
-Algumas regras que a validação aplica:
+A few rules the validation enforces:
 
-- ids são únicos no menu inteiro, começam com letra ou número e aceitam `_ - . :` (até 80 caracteres);
-- títulos até 100 caracteres, labels até 300, badges até 32;
-- `items` e `children` não podem ser listas vazias;
-- no máximo 20 seções, 1.000 itens e 12 níveis de profundidade.
+- ids are unique across the whole menu, start with a letter or digit and accept `_ - . :` (up to 80 characters);
+- titles up to 100 characters, labels up to 300, badges up to 32;
+- `items` and `children` can't be empty lists;
+- at most 20 sections, 1,000 items and 12 levels deep.
 
-Labels são sempre inseridas como texto, nunca como HTML. Se os dados forem inválidos, a SDK lança um erro antes de mexer na instância atual. O array que você passou não é alterado.
+Labels are always inserted as text, never as HTML. If the data is invalid, the SDK throws before touching the current instance. The array you passed in is never modified.
 
-## Aparência
+## Appearance
 
-Tudo é opcional. `setAppearance()` mescla com o que já está configurado, inclusive as cores.
+Everything is optional. `setAppearance()` merges with what's already configured, colors included.
 
-| Campo | Padrão | Valores |
+| Field | Default | Values |
 |---|---|---|
 | `style` | `round` | `diagonal`, `square`, `curve`, `round`, `open`, `closed`, `chamfer`, `arc`, `softdiagonal`, `dash`, `dot`, `focus` |
 | `connection` | `elbow` | `none`, `stem`, `elbow`, `node`, `underline` |
@@ -116,122 +118,122 @@ Tudo é opcional. `setAppearance()` mescla com o que já está configurado, incl
 | `side` | `outside` | `outside`, `inside`, `both` |
 | `texture` | `none` | `none`, `dots`, `micro`, `rings`, `grid`, `finegrid`, `diagonal`, `reverse`, `cross`, `horizontal`, `vertical`, `waves`, `diamonds`, `checker`, `linen`, `grain` |
 | `surfaceEnds` | `follow` | `follow`, `square`, `round`, `chamfer` |
-| `backgroundStrength` | `55` | 10 a 100 (%) |
-| `textureScale` | `8` | 4 a 24 px |
-| `weight` | `1` | 0,75 a 2,5 px |
-| `contrast` | `80` | 20 a 100 (opacidade da linha, %) |
-| `indent` | `14` | 10 a 26 px por nível |
-| `sectionGap` | `32` | 24 a 56 px |
-| `width` | `304` | 260 a 380 px |
-| `fontSize` | `14` | 13 a 17 px |
+| `backgroundStrength` | `55` | 10 to 100 (%) |
+| `textureScale` | `8` | 4 to 24 px |
+| `weight` | `1` | 0.75 to 2.5 px |
+| `contrast` | `80` | 20 to 100 (line opacity, %) |
+| `indent` | `14` | 10 to 26 px per level |
+| `sectionGap` | `32` | 24 to 56 px |
+| `width` | `304` | 260 to 380 px |
+| `fontSize` | `14` | 13 to 17 px |
 | `font` | `sans` | `sans`, `system`, `serif` |
 | `density` | `compact` | `compact`, `comfortable`, `spacious` |
-| `highlight` | `true` | colore o trecho ativo da linha |
+| `highlight` | `true` | colors the active segment of the line |
 | `motion` | `smooth` | `none`, `smooth`, `draw`, `flow`, `pulse` |
-| `duration` | `350` | 150 a 900 ms |
-| `animateMenu` | `true` | anima abrir/fechar grupos |
-| `zoom` | `1` | 0,75 a 1,5 |
+| `duration` | `350` | 150 to 900 ms |
+| `animateMenu` | `true` | animates opening/closing groups |
+| `zoom` | `1` | 0.75 to 1.5 |
 
-As cores ficam em `appearance.colors` e precisam estar no formato `#RRGGBB`:
+Colors live in `appearance.colors` and must be `#RRGGBB`:
 
-| Cor | Padrão | Onde aparece |
+| Color | Default | Where it shows |
 |---|---|---|
-| `text` | `#35443d` | texto dos itens |
-| `canvas` | `#ffffff` | fundo do menu |
-| `line` | `#cbd6ce` | contorno |
-| `accent` | `#26836b` | item selecionado e trecho ativo |
-| `active` | `#e5f3eb` | fundo do item selecionado |
-| `outside` | `#d9e8dc` | superfície externa |
-| `inside` | `#eff5f0` | superfície interna |
-| `texture` | `#87a28e` | desenho da textura |
+| `text` | `#35443d` | item text |
+| `canvas` | `#ffffff` | menu background |
+| `line` | `#cbd6ce` | contour |
+| `accent` | `#26836b` | selected item and active segment |
+| `active` | `#e5f3eb` | selected item background |
+| `outside` | `#d9e8dc` | outer surface |
+| `inside` | `#eff5f0` | inner surface |
+| `texture` | `#87a28e` | texture pattern |
 
-O hover é 10% de `accent` misturado com 90% de `canvas`.
+Hover is 10% `accent` mixed with 90% `canvas`.
 
-Se você não quer decorar tabela, o [Studio](https://vagnerfiuza.github.io/contour-js/#studio) deixa testar tudo isso ao vivo e copia o código pronto.
+If you'd rather not memorize tables, the [Studio](https://vagnerfiuza.github.io/contour-js/?lang=en#studio) lets you try all of this live and copies the code for you.
 
 ## API
 
-Os métodos que alteram estado devolvem a própria instância, então dá para encadear.
+Methods that change state return the instance itself, so you can chain them.
 
-| Método | O que faz |
+| Method | What it does |
 |---|---|
-| `update({ sections?, appearance?, selectedId?, expandedIds? })` | Atualiza várias coisas de uma vez, com validação |
-| `setAppearance(appearance)` | Só a aparência |
-| `setSections(sections)` | Troca o conteúdo; estados que deixaram de existir são descartados |
-| `select(id, { emit? })` | Seleciona um item (`null` limpa) |
-| `setExpanded(id, aberto, { emit?, animate? })` | Abre ou fecha um grupo |
-| `toggle(id, opções?)` | Alterna um grupo |
-| `expandAll(opções?)` / `collapseAll(opções?)` | Abre ou fecha tudo |
-| `setFilter(texto)` | Filtra pelo label, sem diferenciar acentos, mantendo os ancestrais |
-| `refresh()` | Recalcula o desenho (útil quando o menu estava escondido) |
-| `replay()` | Repete a animação do traço |
-| `finishAnimations()` | Termina transições pendentes |
-| `getConfig()` | Cópia serializável de conteúdo, aparência e estado |
-| `on(evento, fn)` | Registra um listener e devolve a função que remove |
-| `destroy()` | Remove DOM, eventos, timers e observers. Pode chamar mais de uma vez |
+| `update({ sections?, appearance?, selectedId?, expandedIds? })` | Updates several things at once, with validation |
+| `setAppearance(appearance)` | Appearance only |
+| `setSections(sections)` | Replaces the content; state that no longer exists is dropped |
+| `select(id, { emit? })` | Selects an item (`null` clears it) |
+| `setExpanded(id, open, { emit?, animate? })` | Opens or closes a group |
+| `toggle(id, options?)` | Toggles a group |
+| `expandAll(options?)` / `collapseAll(options?)` | Opens or closes everything |
+| `setFilter(text)` | Filters by label, ignoring accents, keeping ancestors |
+| `refresh()` | Redraws (useful when the menu was hidden) |
+| `replay()` | Replays the stroke animation |
+| `finishAnimations()` | Finishes pending transitions |
+| `getConfig()` | Serializable copy of content, appearance and state |
+| `on(event, fn)` | Registers a listener and returns a function that removes it |
+| `destroy()` | Removes DOM, events, timers and observers. Safe to call more than once |
 
-`select`, `setExpanded` e companhia emitem eventos por padrão. Passe `{ emit: false }` quando estiver sincronizando duas instâncias, para não entrar em loop.
+`select`, `setExpanded` and friends emit events by default. Pass `{ emit: false }` when syncing two instances, so you don't end up in a loop.
 
-Quando um grupo é fechado com o item selecionado dentro, a seleção sobe para o grupo. Durante uma busca os resultados ficam abertos; limpar a busca restaura o estado anterior.
+When a group is closed with the selected item inside it, the selection moves up to the group. While filtering, results stay open; clearing the filter restores the previous state.
 
 ```js
 menu.setAppearance({ style: 'arc', texture: 'waves' });
-menu.select('botoes', { emit: false });
+menu.select('buttons', { emit: false });
 
-// guardar e restaurar
+// save and restore
 localStorage.setItem('menu', JSON.stringify(menu.getConfig()));
-const outro = new ContourMenu('#outro', JSON.parse(localStorage.getItem('menu')));
+const other = new ContourMenu('#other', JSON.parse(localStorage.getItem('menu')));
 ```
 
-### Eventos
+### Events
 
-| Evento | Payload |
+| Event | Payload |
 |---|---|
-| `select` | `{ id, item }` (os dois podem ser `null`) |
+| `select` | `{ id, item }` (both can be `null`) |
 | `toggle` | `{ id, expanded, selectedId }` |
-| `hover` | `{ id }` (`null` ao sair) |
+| `hover` | `{ id }` (`null` when leaving) |
 | `layout` | `{ width, height, zoom }` |
 
-Dá para passar `onSelect`, `onToggle`, `onHover` e `onLayout` direto no construtor. Os mesmos eventos também saem como eventos DOM no elemento de montagem: `contour:select`, `contour:toggle`, `contour:hover` e `contour:layout`, com o payload em `event.detail`.
+You can pass `onSelect`, `onToggle`, `onHover` and `onLayout` straight to the constructor. The same events are also dispatched as DOM events on the mount element: `contour:select`, `contour:toggle`, `contour:hover` and `contour:layout`, with the payload in `event.detail`.
 
-Se um listener lançar erro, os outros continuam sendo chamados e o menu não trava; o erro aparece no console normalmente.
+If a listener throws, the others still run and the menu keeps working; the error shows up in the console as usual.
 
-## Acessibilidade
+## Accessibility
 
-O menu é feito de `nav`, listas e `button` de verdade, com `aria-expanded`, `aria-controls` e `aria-current`. Tab e Enter funcionam como em qualquer botão. Setas para cima e para baixo andam pelos itens visíveis, direita abre um grupo, esquerda fecha, Home e End vão para o primeiro e o último.
+The menu is made of real `nav`, lists and `button` elements, with `aria-expanded`, `aria-controls` and `aria-current`. Tab and Enter work like any button. Up and down arrows move through the visible items, right opens a group, left closes it, Home and End jump to the first and last item.
 
-As camadas SVG são decorativas e não capturam o mouse. Com `prefers-reduced-motion` ativo, as animações são desligadas.
+The SVG layers are decorative and don't capture the pointer. With `prefers-reduced-motion` on, animations are turned off.
 
-## Desenvolvimento
+## Development
 
 ```
-dist/       a SDK (o .js é a fonte; o .mjs é gerado a partir dele)
-site/       o site do GitHub Pages (index.html e docs.html)
-examples/   exemplo mínimo
-tests/      testes em Node e no navegador
-scripts/    geração do .mjs, do tema escuro e montagem do site
+dist/       the SDK (the .js is the source; the .mjs is generated from it)
+site/       the GitHub Pages site (index.html and docs.html)
+examples/   minimal example
+tests/      Node and browser tests
+scripts/    .mjs generation, dark theme and site build
 ```
 
 ```sh
-npm test             # confere o .mjs e o tema escuro, e roda os testes sem DOM
-npm run build        # regenera dist/contour-menu.mjs depois de editar o .js
-npm run build:theme  # regenera o tema escuro depois de mexer no CSS do site
-npm run build:site   # monta o site em _site/
+npm test             # checks the .mjs and the dark theme, and runs the DOM-free tests
+npm run build        # regenerates dist/contour-menu.mjs after editing the .js
+npm run build:theme  # regenerates the dark theme after changing the site CSS
+npm run build:site   # builds the site into _site/
 python3 -m http.server 8080 -d _site
 ```
 
-O site tem tema claro, escuro ou do sistema, e está em português e inglês (botão no topo da página). O texto das páginas é escrito em português; as traduções ficam em `site/assets/i18n.en.js`, com o texto original como chave. O tema escuro é gerado a partir do CSS claro por `scripts/build-theme.mjs`; correções pontuais vão em `scripts/dark-tweaks.css`.
+The site's pages are written in Portuguese; the English translations live in `site/assets/i18n.en.js`, keyed by the original text. If you change a sentence in the HTML, update its key there too. The dark theme is generated from the light CSS by `scripts/build-theme.mjs`; one-off fixes go in `scripts/dark-tweaks.css`.
 
-Os testes de DOM ficam em `tests/browser.html`: sirva a raiz do projeto por HTTP e abra o arquivo no navegador.
+The DOM tests are in `tests/browser.html`: serve the project root over HTTP and open that file in the browser.
 
-A cada push na `main`, o GitHub Actions roda os testes e publica o site.
+On every push to `main`, GitHub Actions runs the tests and publishes the site.
 
-Testado principalmente no Chrome. Se algo quebrar em outro navegador, abre uma issue.
+Mostly tested in Chrome. If something breaks in another browser, please open an issue.
 
-## Contribuindo
+## Contributing
 
-Issues e pull requests são bem-vindos. Para mudanças maiores, vale abrir uma issue antes para a gente conversar sobre a ideia. Antes de mandar o PR, rode `npm run build` e `npm test`.
+Issues and pull requests are welcome. For bigger changes, it's worth opening an issue first so we can talk about the idea. Before sending a PR, run `npm run build` and `npm test`.
 
-## Licença
+## License
 
-[MIT](LICENSE). Pode usar em projeto pessoal ou comercial, modificar e redistribuir; só mantenha o aviso de copyright.
+[MIT](LICENSE). Use it in personal or commercial projects, modify it and share it; just keep the copyright notice.
