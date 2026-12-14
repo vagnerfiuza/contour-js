@@ -1,0 +1,19 @@
+{
+  "name": "contour-menu-sdk",
+  "version": "1.0.0",
+  "description": "Menus hierárquicos com uma linha contínua, superfícies e animações, sem dependências.",
+  "private": true,
+  "license": "UNLICENSED",
+  "main": "./dist/contour-menu.js",
+  "module": "./dist/contour-menu.mjs",
+  "types": "./dist/contour-menu.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/contour-menu.d.ts",
+      "import": "./dist/contour-menu.mjs",
+      "require": "./dist/contour-menu.js"
+    }
+  },
+  "files": ["dist", "examples", "README.md"],
+  "scripts": {"test": "node tests/validation.cjs"}
+}
