@@ -4,7 +4,8 @@ Menus hierárquicos desenhados por uma linha só. O traço acompanha o recuo de 
 
 É JavaScript puro, sem dependências, com tipos TypeScript. Licença MIT.
 
-**Site, Studio e documentação:** https://vagnerfiuza.github.io/contour-js/
+**Site e Studio:** https://vagnerfiuza.github.io/contour-js/  
+**Documentação:** https://vagnerfiuza.github.io/contour-js/docs.html (o menu de lá é o próprio Contour, com um estilo sorteado a cada visita)
 
 ![Como o Contour funciona: JSON entra, a SDK valida, mede e desenha três camadas SVG](site/assets/diagram.svg)
 
@@ -205,7 +206,7 @@ As camadas SVG são decorativas e não capturam o mouse. Com `prefers-reduced-mo
 
 ```
 dist/       a SDK (o .js é a fonte; o .mjs é gerado a partir dele)
-site/       a página publicada no GitHub Pages
+site/       o site do GitHub Pages (index.html e docs.html)
 examples/   exemplo mínimo
 tests/      testes em Node e no navegador
 scripts/    geração do .mjs e montagem do site
