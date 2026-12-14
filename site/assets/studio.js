@@ -28,6 +28,7 @@ const scenarios={
  {id:'projects-section',title:'PROJETOS',items:[{id:'product',label:'Produto',children:[{id:'website',label:'Website',children:[{id:'design-system',label:'Design system',children:[{id:'tokens',label:'Tokens e variáveis'},{id:'component-set',label:'Biblioteca de componentes'}]},{id:'research',label:'Pesquisa com usuários'}]},{id:'mobile',label:'Aplicativo móvel',children:[{id:'mobile-flows',label:'Fluxos de navegação'},{id:'mobile-release',label:'Próxima versão'}]}]},{id:'engineering',label:'Engenharia',children:[{id:'platform',label:'Plataforma'},{id:'roadmap',label:'Planejamento'}]}]},
  {id:'workspace-resources',title:'ORGANIZAÇÃO',items:[{id:'assets',label:'Arquivos e recursos'},{id:'reports',label:'Relatórios'},{id:'team',label:'Pessoas e permissões'}]}]
 };
+if(window.I18N)for(const key of Object.keys(scenarios))scenarios[key]=I18N.sections(scenarios[key]);
 const baseColors={text:'#35443d',canvas:'#ffffff',line:'#cbd6ce',accent:'#26836b',active:'#e5f3eb',outside:'#d9e8dc',inside:'#eff5f0',texture:'#87a28e'};
 const defaults={style:'round',connection:'elbow',ending:'return',background:'bands',side:'outside',texture:'none',surfaceEnds:'follow',backgroundStrength:55,textureScale:8,weight:1,contrast:80,indent:14,sectionGap:32,width:304,fontSize:14,font:'sans',density:'compact',highlight:true,motion:'smooth',duration:350,animateMenu:true,scenario:'docs',zoom:1,colors:baseColors};
 const presets=[

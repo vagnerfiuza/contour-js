@@ -3,7 +3,14 @@
 // diferente; os botões deixam copiar o estilo atual ou sortear outro.
 (() => {
   'use strict';
-  const data = window.CONTOUR_DOCS;
+  const tr = window.I18N ? I18N.t : text => text;
+  const raw = window.CONTOUR_DOCS;
+  const data = {
+    ...raw,
+    sections: window.I18N ? I18N.sections(raw.sections) : raw.sections,
+    titles: Object.fromEntries(Object.entries(raw.titles).map(([id, title]) => [id, tr(title)]))
+  };
+  const themeIsDark = () => document.documentElement.dataset.theme === 'dark';
   const $ = id => document.getElementById(id);
   const aside = $('docs-aside');
   const pages = [...document.querySelectorAll('[data-page]')];
@@ -21,10 +28,9 @@
   }
 
   // Paletas geradas a partir de um matiz, sempre com contraste suficiente
-  // para ler o texto. De vez em quando sai uma versão escura.
-  function palette() {
-    const h = between(0, 359);
-    if (Math.random() < 0.2) {
+  // para ler o texto. No tema escuro, a paleta também é escura.
+  function palette(h = between(0, 359)) {
+    if (themeIsDark()) {
       return {
         dark: true,
         colors: {
@@ -54,12 +60,14 @@
   };
 
   let current = null;
+  let hue = 0;
   let dark = false;
 
   function randomAppearance() {
     let style;
     do style = pick(styles).id; while (current && style === current.style && styles.length > 1);
-    const { colors, dark: isDark } = palette();
+    hue = between(0, 359);
+    const { colors, dark: isDark } = palette(hue);
     dark = isDark;
     return {
       style,
@@ -89,8 +97,8 @@
   }
 
   function describe(appearance) {
-    const parts = [nameOf(styles, appearance.style), nameOf(backgrounds, appearance.background)];
-    if (appearance.texture !== 'none') parts.push(nameOf(textures, appearance.texture));
+    const parts = [tr(nameOf(styles, appearance.style)), tr(nameOf(backgrounds, appearance.background))];
+    if (appearance.texture !== 'none') parts.push(tr(nameOf(textures, appearance.texture)));
     return parts.join(' · ');
   }
 
@@ -116,11 +124,20 @@
     sections: data.sections,
     selectedId: initial,
     expandedIds: [...new Set(Object.values(data.parents))],
-    ariaLabel: 'Tópicos da documentação',
+    ariaLabel: tr('Tópicos da documentação'),
     appearance: current,
     onSelect: ({ id }) => { if (id && data.order.includes(id)) show(id, true); }
   });
   paintAside(current);
+
+  // Ao trocar o tema, o estilo fica e só a paleta acompanha.
+  window.addEventListener('contour:theme', () => {
+    const { colors, dark: isDark } = palette(hue);
+    dark = isDark;
+    current = { ...current, colors };
+    menu.setAppearance({ colors });
+    paintAside(current);
+  });
 
   function generate() {
     current = randomAppearance();
@@ -134,8 +151,8 @@
     const index = data.order.indexOf(id);
     const prev = data.order[index - 1];
     const next = data.order[index + 1];
-    link($('pager-prev'), prev, 'Anterior');
-    link($('pager-next'), next, 'Próxima');
+    link($('pager-prev'), prev, tr('Anterior'));
+    link($('pager-next'), next, tr('Próxima'));
     document.title = data.titles[id] + ' · Contour.js';
     if (push && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
     const main = $('doc-content');
@@ -201,7 +218,7 @@
       a.download = fileName;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      notify('Não deu para copiar; baixei como arquivo.');
+      notify(tr('Não deu para copiar; baixei como arquivo.'));
     }
   }
 
@@ -211,7 +228,7 @@
     const code = '// ' + describe(appearance) + '\n'
       + 'const appearance = ' + JSON.stringify(appearance, null, 2) + ';\n\n'
       + "const menu = new ContourMenu('#menu', { sections, appearance });\n";
-    copy(code, 'Estilo copiado. Cole no seu projeto.', 'contour-estilo.js');
+    copy(code, tr('Estilo copiado. Cole no seu projeto.'), 'contour-estilo.js');
   });
 
   let timer = 0;
@@ -228,9 +245,9 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'doc-copy';
-    button.textContent = 'Copiar';
-    button.setAttribute('aria-label', 'Copiar exemplo de código');
-    button.addEventListener('click', () => copy((pre.querySelector('code') || pre).textContent, 'Código copiado.', 'contour-exemplo.txt'));
+    button.textContent = tr('Copiar');
+    button.setAttribute('aria-label', tr('Copiar exemplo de código'));
+    button.addEventListener('click', () => copy((pre.querySelector('code') || pre).textContent, tr('Código copiado.'), 'contour-exemplo.txt'));
     pre.append(button);
   }
 })();

@@ -222,7 +222,7 @@ body{font-family:var(--font-ui);color:var(--ink);background:#fff;-webkit-font-sm
   .site-links a{font-size:12.5px}
   .site-links a[href$="#como-funciona"]{display:none}
 }
-@media(max-width:380px){.site-links a[href$="#exemplo"]{display:none}}
+@media(max-width:440px){.site-links a[href$="#exemplo"]{display:none}}
 @media(max-width:950px){
   .product-capability{grid-template-columns:44px 1fr;column-gap:16px;align-items:start}
   .product-capability h3{margin:2px 0 6px;font-size:16px}
@@ -249,3 +249,21 @@ body{font-family:var(--font-ui);color:var(--ink);background:#fff;-webkit-font-sm
 .docs-teaser-preview svg{width:100%;height:auto;max-height:200px;margin-top:6px}
 @media(max-width:950px){.docs-teaser{grid-template-columns:1fr;gap:36px}}
 @media(prefers-reduced-motion:reduce){.docs-teaser-preview{transition:none}}
+
+/* Preferências: tema e idioma */
+.prefs{position:relative;margin-left:10px}
+.prefs-button{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:999px;border:1px solid #dfe7e2;background:#fff;color:#2c4339;font:600 12px/1 var(--font-ui);letter-spacing:.6px;cursor:pointer}
+.prefs-button:hover{background:#f3f9f5}
+.prefs-button svg{width:17px;height:17px;display:block}
+.prefs-button:focus-visible,.prefs-option:focus-within{outline:2px solid #2fa37f;outline-offset:2px}
+.prefs-panel{position:absolute;right:0;top:calc(100% + 10px);z-index:40;width:270px;padding:14px;border-radius:16px;background:#fff;border:1px solid #e2ebe6;box-shadow:0 2px 6px #10241e0d,0 24px 48px -16px #10241e40;display:grid;gap:12px}
+.prefs-panel[hidden]{display:none}
+.prefs-group{border:0;margin:0;padding:0;min-width:0}
+.prefs-group legend{padding:0;margin:0 0 8px;font:600 11px/1 var(--font-ui);letter-spacing:1.2px;text-transform:uppercase;color:#5d7268}
+.prefs-options{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:12px;background:#f3f9f5;border:1px solid #e2ebe6}
+.prefs-option{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:9px;font:500 12.5px/1.2 var(--font-ui);color:#5d7268;cursor:pointer;text-align:center}
+.prefs-option svg{width:18px;height:18px}
+.prefs-option input{position:absolute;opacity:0;pointer-events:none}
+.prefs-option:has(input:checked){background:#fff;color:#10241e;box-shadow:0 1px 3px #10241e1f}
+.prefs-option:hover{color:#10241e}
+@media(max-width:730px){.prefs{margin-left:auto}.prefs-button{height:34px;padding:0 10px}}

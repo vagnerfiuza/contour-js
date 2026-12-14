@@ -209,15 +209,18 @@ dist/       a SDK (o .js é a fonte; o .mjs é gerado a partir dele)
 site/       o site do GitHub Pages (index.html e docs.html)
 examples/   exemplo mínimo
 tests/      testes em Node e no navegador
-scripts/    geração do .mjs e montagem do site
+scripts/    geração do .mjs, do tema escuro e montagem do site
 ```
 
 ```sh
-npm test            # confere o .mjs e roda os testes sem DOM
-npm run build       # regenera dist/contour-menu.mjs depois de editar o .js
-npm run build:site  # monta o site em _site/
+npm test             # confere o .mjs e o tema escuro, e roda os testes sem DOM
+npm run build        # regenera dist/contour-menu.mjs depois de editar o .js
+npm run build:theme  # regenera o tema escuro depois de mexer no CSS do site
+npm run build:site   # monta o site em _site/
 python3 -m http.server 8080 -d _site
 ```
+
+O site tem tema claro, escuro ou do sistema, e está em português e inglês (botão no topo da página). O texto das páginas é escrito em português; as traduções ficam em `site/assets/i18n.en.js`, com o texto original como chave. O tema escuro é gerado a partir do CSS claro por `scripts/build-theme.mjs`; correções pontuais vão em `scripts/dark-tweaks.css`.
 
 Os testes de DOM ficam em `tests/browser.html`: sirva a raiz do projeto por HTTP e abra o arquivo no navegador.
 
