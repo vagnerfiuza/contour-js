@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Documentação · Contour.js</title>
+<meta name="description" content="SDK JavaScript open source para menus hierárquicos desenhados por uma linha contínua. Sem dependências, com TypeScript, 12 geometrias e 16 texturas.">
+<meta property="og:title" content="Contour.js — uma linha, toda a hierarquia">
+<meta property="og:description" content="Menus hierárquicos desenhados por uma linha contínua. JavaScript puro, sem dependências, licença MIT.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body class="docs-page">
+<a class="skip-link" href="#doc-content">Pular para o conteúdo</a>
+<header class="site-header"><div class="site-nav"><a class="site-brand" href="index.html#produto" aria-label="Contour, início"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M6 3v7q0 3 3 3h8q3 0 3 3v9M11 3v3M6 22v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Contour<span class="brand-dot">.js</span></span><small>1.0</small></a><nav class="site-links" aria-label="Navegação principal"><a href="index.html#produto">Produto</a><a href="index.html#como-funciona">Como funciona</a><a href="index.html#exemplo">Exemplo</a><a href="index.html#studio">Studio</a><a href="docs.html" aria-current="page">Documentação</a></nav><a class="site-github" href="https://github.com/vagnerfiuza/contour-js" aria-label="Código-fonte no GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a><a class="site-download" href="dist/contour-menu.js" download="contour-menu.js">Baixar SDK <span>.js</span></a></div></header>
+<div class="docs-shell">
+<aside class="docs-aside" id="docs-aside" aria-label="Navegação da documentação">
+<div class="style-card">
+<div class="style-card-head"><span class="style-card-label">Estilo do menu</span><label class="auto-toggle"><input type="checkbox" id="auto-style"> Alternar sozinho</label></div>
+<p class="style-name" id="style-name" aria-live="polite">…</p>
+<div class="style-actions"><button type="button" id="copy-style" class="style-button">Copiar estilo</button><button type="button" id="new-style" class="style-button primary">Gerar outro estilo</button></div>
+</div>
+<label class="docs-filter"><span class="sr-only">Filtrar tópicos</span><input id="docs-filter" type="search" placeholder="Filtrar tópicos" autocomplete="off"></label>
+<div id="docs-menu" class="docs-menu"></div>
+</aside>
+<main class="docs-main" id="doc-content" tabindex="-1">
+<div class="docs-article">
+<article class="doc-panel doc-page" id="page-visao-geral" data-page="visao-geral" hidden><p class="doc-crumb">Comece aqui</p><h1>Visão geral</h1><p class="doc-lead">O Contour desenha menus hierárquicos com uma linha contínua que acompanha o recuo de cada item. Esta documentação é navegada pelo próprio componente: o menu ao lado troca de estilo a cada visita.</p>
+<figure class="doc-figure"><img src="assets/diagram.svg" width="1280" height="640" alt="Diagrama: o JSON entra, a SDK valida, mede e desenha três camadas SVG, e os eventos voltam para a aplicação." loading="lazy"></figure>
+<p>Use <strong>Gerar outro estilo</strong> para sortear uma nova combinação de geometria, textura, fundo, movimento e cores. Gostou de uma? <strong>Copiar estilo</strong> leva o objeto <code>appearance</code> pronto para colar no seu projeto.</p>
+<div class="doc-cards"><a href="#instalacao-cdn"><strong>Instalar</strong><span>CDN, npm ou arquivo local</span></a><a href="#primeiro-menu"><strong>Primeiro menu</strong><span>Um exemplo completo para copiar</span></a><a href="#aparencia-opcoes"><strong>Aparência</strong><span>Todas as opções de estilo</span></a></div></article>
+<article class="doc-panel doc-page" id="page-primeiro-menu" data-page="primeiro-menu" hidden><p class="doc-crumb">Comece aqui</p><h1>Primeiro menu</h1><p>Copie <code>dist/contour-menu.js</code> para o projeto. Coloque a inicialização após o elemento de montagem ou aguarde <code>DOMContentLoaded</code>.</p>
+<pre><code data-language="html">&lt;div id=&quot;meu-menu&quot;&gt;&lt;/div&gt;
+&lt;script src=&quot;./contour-menu.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+  const menu = new ContourMenu(&#x27;#meu-menu&#x27;, {
+    sections: [
+      {
+        id: &#x27;inicio&#x27;,
+        title: &#x27;COMECE AQUI&#x27;,
+        items: [{ id: &#x27;visao&#x27;, label: &#x27;Visão geral&#x27; }]
+      },
+      {
+        id: &#x27;biblioteca&#x27;,
+        title: &#x27;BIBLIOTECA&#x27;,
+        items: [{
+          id: &#x27;componentes&#x27;,
+          label: &#x27;Componentes&#x27;,
+          children: [
+            { id: &#x27;botoes&#x27;, label: &#x27;Botões&#x27; },
+            { id: &#x27;formularios&#x27;, label: &#x27;Formulários&#x27;, badge: &#x27;Novo&#x27; }
+          ]
+        }]
+      }
+    ],
+    selectedId: &#x27;visao&#x27;,
+    expandedIds: [&#x27;componentes&#x27;],
+    ariaLabel: &#x27;Menu da documentação&#x27;,
+    appearance: {
+      style: &#x27;curve&#x27;,
+      side: &#x27;both&#x27;,
+      texture: &#x27;micro&#x27;,
+      surfaceEnds: &#x27;follow&#x27;,
+      motion: &#x27;smooth&#x27;,
+      colors: { accent: &#x27;#26836b&#x27;, active: &#x27;#e5f3eb&#x27; }
+    }
+  });
+
+  const unsubscribe = menu.on(&#x27;select&#x27;, ({ id, item }) =&gt; {
+    console.log(id, item?.label);
+    // Abra aqui a página correspondente na sua aplicação.
+  });
+&lt;/script&gt;</code></pre>
+<p>O componente controla a navegação do menu. A troca de páginas, URL e roteamento da aplicação devem ser conectados ao evento <code>select</code>.</p></article>
+<article class="doc-panel doc-page" id="page-instalacao-arquivos" data-page="instalacao-arquivos" hidden><p class="doc-crumb">Comece aqui / Instalação</p><h1>Arquivos</h1><div class="doc-table-wrap"><table><thead><tr><th>Arquivo</th><th>Uso</th></tr></thead><tbody><tr><td><code>dist/contour-menu.js</code></td><td>Script de navegador com global <code>ContourMenu</code>; também aceita CommonJS.</td></tr><tr><td><code>dist/contour-menu.mjs</code></td><td>Módulo ES com exportação default e nomeada.</td></tr><tr><td><code>dist/contour-menu.d.ts</code></td><td>Tipos TypeScript.</td></tr><tr><td><code>examples/basic.html</code></td><td>Integração mínima com conteúdo de exemplo.</td></tr><tr><td><code>site/</code></td><td>Esta página: produto, exemplo, Studio e documentação.</td></tr><tr><td><code>tests/browser.html</code></td><td>Testes de integração no navegador.</td></tr><tr><td><code>tests/validation.cjs</code></td><td>Validação e importação sem DOM, via Node.</td></tr></tbody></table></div>
+<p>O CSS necessário já está dentro da SDK e é inserido uma vez no documento. As classes internas usam o prefixo <code>ct-</code>.</p></article>
+<article class="doc-panel doc-page" id="page-instalacao-cdn" data-page="instalacao-cdn" hidden><p class="doc-crumb">Comece aqui / Instalação</p><h1>Pela CDN</h1><p>Sem instalar nada: o jsDelivr serve os arquivos direto do GitHub. Fixe uma tag ou um commit em produção.</p>
+<pre><code data-language="html">&lt;script src=&quot;https://cdn.jsdelivr.net/gh/vagnerfiuza/contour-js@main/dist/contour-menu.js&quot;&gt;&lt;/script&gt;</code></pre></article>
+<article class="doc-panel doc-page" id="page-instalacao-npm" data-page="instalacao-npm" hidden><p class="doc-crumb">Comece aqui / Instalação</p><h1>Módulos ES e npm</h1><pre><code data-language="js">import ContourMenu from &#x27;./dist/contour-menu.mjs&#x27;;
+const menu = new ContourMenu(document.querySelector(&#x27;#menu&#x27;), { sections });</code></pre>
+<p>Para módulos ES, sirva os arquivos por HTTP, por exemplo com <code>python3 -m http.server 8000</code> na raiz do projeto. O exemplo com script clássico pode ser aberto direto como arquivo.</p>
+<p>O pacote ainda não está no registro do npm, mas o npm instala direto do GitHub:</p>
+<pre><code data-language="sh">npm install github:vagnerfiuza/contour-js</code></pre>
+<pre><code data-language="ts">import ContourMenu, { MenuSection } from &#x27;contour-menu-sdk&#x27;;
+const sections: MenuSection[] = [
+  { id: &#x27;inicio&#x27;, title: &#x27;Início&#x27;, items: [{ id: &#x27;home&#x27;, label: &#x27;Home&#x27; }] }
+];
+const menu = new ContourMenu(&#x27;#menu&#x27;, { sections });</code></pre>
+<p>A SDK precisa de um DOM de navegador para montar. Os validadores e metadados podem ser importados em Node sem montar o componente.</p></article>
+<article class="doc-panel doc-page" id="page-conteudo" data-page="conteudo" hidden><p class="doc-crumb">Referência</p><h1>Conteúdo</h1><pre><code data-language="ts">type MenuSection = { id: string; title: string; items: MenuItem[] };
+type MenuItem = {
+  id: string;
+  label: string;
+  children?: MenuItem[];
+  badge?: string;
+  isNew?: boolean; // atalho para o badge &quot;Novo&quot;
+};</code></pre>
+<p>Os ids são únicos entre seções e itens. Devem começar com letra ou número e podem conter letras ASCII, números, <code>_</code>, <code>-</code>, <code>.</code> e <code>:</code>; até 80 caracteres. Títulos têm até 100 caracteres, labels até 300 e badges até 32. Listas <code>items</code> e <code>children</code> devem ser não vazias. Limites: 20 seções, 1.000 itens e profundidade 12, considerando a raiz como profundidade zero.</p>
+<p>Textos são inseridos como texto, não como HTML. A estrutura original fornecida pela aplicação não é alterada. Dados inválidos geram erro antes de substituir o conteúdo da instância.</p></article>
+<article class="doc-panel doc-page" id="page-metodos" data-page="metodos" hidden><p class="doc-crumb">Referência / API</p><h1>Métodos</h1><div class="doc-table-wrap"><table><thead><tr><th>Método</th><th>Resultado</th></tr></thead><tbody><tr><td><code>update({ sections?, appearance?, selectedId?, expandedIds? })</code></td><td>Atualização validada de conteúdo, aparência e estado.</td></tr><tr><td><code>setAppearance(appearance)</code></td><td>Atualiza apenas a aparência.</td></tr><tr><td><code>setSections(sections)</code></td><td>Substitui o conteúdo; remove estados que deixaram de existir.</td></tr><tr><td><code>select(id, { emit? })</code></td><td>Seleciona item; <code>null</code> limpa a seleção.</td></tr><tr><td><code>setExpanded(id, boolean, { emit?, animate? })</code></td><td>Abre ou recolhe um grupo.</td></tr><tr><td><code>toggle(id, options?)</code></td><td>Alterna a expansão.</td></tr><tr><td><code>expandAll(options?)</code></td><td>Expande os grupos.</td></tr><tr><td><code>collapseAll(options?)</code></td><td>Recolhe os grupos e limpa um filtro ativo.</td></tr><tr><td><code>setFilter(texto)</code></td><td>Filtra por label, ignorando acentos e preservando ancestrais.</td></tr><tr><td><code>refresh()</code></td><td>Agenda recálculo; útil após tornar um contêiner oculto visível.</td></tr><tr><td><code>replay()</code></td><td>Repete a revelação do traçado, se o movimento estiver ativo.</td></tr><tr><td><code>finishAnimations()</code></td><td>Conclui transições pendentes.</td></tr><tr><td><code>getConfig()</code></td><td>Retorna uma cópia serializável da configuração completa.</td></tr><tr><td><code>on(evento, listener)</code></td><td>Registra listener; retorna função para removê-lo.</td></tr><tr><td><code>destroy()</code></td><td>Remove componente, eventos, timers e observadores. Pode ser chamado novamente.</td></tr></tbody></table></div>
+<p>Os métodos de atualização retornam a instância para permitir encadeamento. <code>on</code>, <code>getConfig</code> e <code>destroy</code> têm os retornos descritos na tabela. Atualizações programáticas com <code>select</code>, <code>setExpanded</code> e seus atalhos emitem eventos por padrão; passe <code>{ emit: false }</code> para sincronizar instâncias sem recursão.</p>
+<p>Ao recolher um grupo que contém o item selecionado, a seleção passa ao grupo recolhido. Durante uma busca, os resultados são expandidos para preservar o contexto; limpar a busca restaura o estado de expansão armazenado.</p>
+<pre><code data-language="js">menu.setAppearance({ style: &#x27;arc&#x27;, texture: &#x27;waves&#x27; });
+menu.select(&#x27;botoes&#x27;, { emit: false });
+menu.setExpanded(&#x27;componentes&#x27;, true, { animate: false });
+
+const config = menu.getConfig();
+localStorage.setItem(&#x27;meu-menu&#x27;, JSON.stringify(config));
+// Em uma nova montagem:
+const restored = new ContourMenu(&#x27;#outro-menu&#x27;, JSON.parse(localStorage.getItem(&#x27;meu-menu&#x27;)));
+
+// Ao desmontar a tela:
+menu.destroy();</code></pre></article>
+<article class="doc-panel doc-page" id="page-eventos" data-page="eventos" hidden><p class="doc-crumb">Referência / API</p><h1>Eventos</h1><div class="doc-table-wrap"><table><thead><tr><th>Evento</th><th>Conteúdo</th></tr></thead><tbody><tr><td><code>select</code></td><td><code>{ id, item }</code>; ambos podem ser <code>null</code> ao limpar a seleção.</td></tr><tr><td><code>toggle</code></td><td><code>{ id, expanded, selectedId }</code>.</td></tr><tr><td><code>hover</code></td><td><code>{ id }</code>; <code>null</code> ao sair do menu/item.</td></tr><tr><td><code>layout</code></td><td><code>{ width, height, zoom }</code>, em medidas sem escala mais o zoom.</td></tr></tbody></table></div>
+<p>Também é possível informar <code>onSelect</code>, <code>onToggle</code>, <code>onHover</code> e <code>onLayout</code> no construtor. Eventos DOM são disparados no elemento de montagem como <code>contour:select</code>, <code>contour:toggle</code>, <code>contour:hover</code> e <code>contour:layout</code>, com o conteúdo em <code>event.detail</code>.</p></article>
+<article class="doc-panel doc-page" id="page-aparencia-opcoes" data-page="aparencia-opcoes" hidden><p class="doc-crumb">Referência / Aparência</p><h1>Opções</h1><p>Todos os campos são opcionais. <code>setAppearance()</code> mescla as propriedades e as cores com a configuração atual.</p>
+<div class="doc-table-wrap"><table><thead><tr><th>Campo</th><th>Padrão</th><th>Valores / intervalo</th></tr></thead><tbody><tr><td><code>style</code></td><td><code>round</code></td><td>Ver geometrias abaixo.</td></tr><tr><td><code>connection</code></td><td><code>elbow</code></td><td><code>none</code>, <code>stem</code>, <code>elbow</code>, <code>node</code>, <code>underline</code>.</td></tr><tr><td><code>ending</code></td><td><code>return</code></td><td><code>plain</code>, <code>return</code>, <code>dot</code>, <code>fade</code>.</td></tr><tr><td><code>background</code></td><td><code>bands</code></td><td><code>none</code>, <code>wash</code>, <code>bands</code>, <code>gradient</code>, <code>shadow</code>, <code>context</code>.</td></tr><tr><td><code>side</code></td><td><code>outside</code></td><td><code>outside</code>, <code>inside</code>, <code>both</code>.</td></tr><tr><td><code>texture</code></td><td><code>none</code></td><td>Ver texturas abaixo.</td></tr><tr><td><code>surfaceEnds</code></td><td><code>follow</code></td><td><code>follow</code>, <code>square</code>, <code>round</code>, <code>chamfer</code>.</td></tr><tr><td><code>backgroundStrength</code></td><td><code>55</code></td><td>10–100, em porcentagem.</td></tr><tr><td><code>textureScale</code></td><td><code>8</code></td><td>4–24 px.</td></tr><tr><td><code>weight</code></td><td><code>1</code></td><td>0,75–2,5 px.</td></tr><tr><td><code>contrast</code></td><td><code>80</code></td><td>20–100; opacidade da linha em porcentagem.</td></tr><tr><td><code>indent</code></td><td><code>14</code></td><td>10–26 px por nível.</td></tr><tr><td><code>sectionGap</code></td><td><code>32</code></td><td>24–56 px.</td></tr><tr><td><code>width</code></td><td><code>304</code></td><td>260–380 px.</td></tr><tr><td><code>fontSize</code></td><td><code>14</code></td><td>13–17 px.</td></tr><tr><td><code>font</code></td><td><code>sans</code></td><td><code>sans</code>, <code>system</code>, <code>serif</code>.</td></tr><tr><td><code>density</code></td><td><code>compact</code></td><td><code>compact</code>, <code>comfortable</code>, <code>spacious</code>.</td></tr><tr><td><code>highlight</code></td><td><code>true</code></td><td>Colorir o trecho ativo da linha.</td></tr><tr><td><code>motion</code></td><td><code>smooth</code></td><td><code>none</code>, <code>smooth</code>, <code>draw</code>, <code>flow</code>, <code>pulse</code>.</td></tr><tr><td><code>duration</code></td><td><code>350</code></td><td>150–900 ms.</td></tr><tr><td><code>animateMenu</code></td><td><code>true</code></td><td>Animar expansão/recolhimento.</td></tr><tr><td><code>zoom</code></td><td><code>1</code></td><td>0,75–1,5.</td></tr></tbody></table></div>
+<p><code>surfaceEnds: &#x27;follow&#x27;</code> adapta as extremidades dos fundos à família geométrica da linha. Seleção e mouseover sempre usam o contorno interno real da linha, independentemente do preenchimento e da textura.</p></article>
+<article class="doc-panel doc-page" id="page-aparencia-cores" data-page="aparencia-cores" hidden><p class="doc-crumb">Referência / Aparência</p><h1>Cores</h1><p>Use hexadecimal com seis dígitos, como <code>#26836b</code>.</p>
+<div class="doc-table-wrap"><table><thead><tr><th><code>appearance.colors</code></th><th>Padrão</th><th>Aplicação</th></tr></thead><tbody><tr><td><code>text</code></td><td><code>#35443d</code></td><td>Texto dos itens.</td></tr><tr><td><code>canvas</code></td><td><code>#ffffff</code></td><td>Base do menu.</td></tr><tr><td><code>line</code></td><td><code>#cbd6ce</code></td><td>Contorno.</td></tr><tr><td><code>accent</code></td><td><code>#26836b</code></td><td>Texto selecionado e trecho ativo.</td></tr><tr><td><code>active</code></td><td><code>#e5f3eb</code></td><td>Fundo selecionado.</td></tr><tr><td><code>outside</code></td><td><code>#d9e8dc</code></td><td>Superfície externa.</td></tr><tr><td><code>inside</code></td><td><code>#eff5f0</code></td><td>Superfície interna.</td></tr><tr><td><code>texture</code></td><td><code>#87a28e</code></td><td>Padrão da textura.</td></tr></tbody></table></div>
+<p>O mouseover mistura 10% de <code>accent</code> com 90% de <code>canvas</code> e aplica o resultado pelo mesmo recorte usado pela seleção.</p></article>
+<article class="doc-panel doc-page" id="page-aparencia-geometrias" data-page="aparencia-geometrias" hidden><p class="doc-crumb">Referência / Aparência</p><h1>Geometrias</h1><div class="doc-table-wrap"><table><thead><tr><th>Código</th><th>Modelo</th></tr></thead><tbody><tr><td><code>diagonal</code></td><td>Diagonais de 135°.</td></tr><tr><td><code>square</code></td><td>Degraus de 90°.</td></tr><tr><td><code>curve</code></td><td>Bézier amplo.</td></tr><tr><td><code>round</code></td><td>Cantos suaves de raio curto.</td></tr><tr><td><code>open</code></td><td>Diagonais alongadas de 155°, adaptadas ao espaço disponível.</td></tr><tr><td><code>closed</code></td><td>Diagonais compactas de 110°.</td></tr><tr><td><code>chamfer</code></td><td>Degrau chanfrado.</td></tr><tr><td><code>arc</code></td><td>Arcos tangentes.</td></tr><tr><td><code>softdiagonal</code></td><td>Diagonal suavizada.</td></tr><tr><td><code>dash</code></td><td>Tracejada.</td></tr><tr><td><code>dot</code></td><td>Pontilhada.</td></tr><tr><td><code>focus</code></td><td>Contraste contextual.</td></tr></tbody></table></div></article>
+<article class="doc-panel doc-page" id="page-aparencia-texturas" data-page="aparencia-texturas" hidden><p class="doc-crumb">Referência / Aparência</p><h1>Texturas</h1><p><code>none</code>, <code>dots</code>, <code>micro</code>, <code>rings</code>, <code>grid</code>, <code>finegrid</code>, <code>diagonal</code>, <code>reverse</code>, <code>cross</code>, <code>horizontal</code>, <code>vertical</code>, <code>waves</code>, <code>diamonds</code>, <code>checker</code>, <code>linen</code>, <code>grain</code>.</p>
+<p><code>background: &#x27;none&#x27;</code> remove a cor de preenchimento; uma textura ainda pode ser aplicada sobre a área recortada. Para remover ambos, use também <code>texture: &#x27;none&#x27;</code>.</p></article>
+<article class="doc-panel doc-page" id="page-acessibilidade" data-page="acessibilidade" hidden><p class="doc-crumb">Guias</p><h1>Acessibilidade e movimento</h1><p>O menu usa <code>nav</code>, listas e botões, com <code>aria-expanded</code>, <code>aria-controls</code> e <code>aria-current</code> no item de página selecionado. Tab e Enter usam o comportamento nativo dos botões. Setas para cima/baixo percorrem os itens visíveis; direita abre grupos, esquerda recolhe; Home e End levam ao primeiro e último item visível.</p>
+<p>A linha e os fundos são decorativos e não interceptam o mouse. A preferência <code>prefers-reduced-motion</code> desativa movimentos. <code>animateMenu</code> controla a abertura/recolhimento separadamente de <code>motion</code>, que controla os efeitos da linha.</p></article>
+<article class="doc-panel doc-page" id="page-studio" data-page="studio" hidden><p class="doc-crumb">Guias</p><h1>Studio e exportação</h1><ol><li>Abra o <a href="index.html#studio">Studio</a> na página inicial.</li><li>Escolha um preset e personalize linhas, cores, superfícies e animações.</li><li>Em <strong>Conteúdo do seu menu</strong>, altere o JSON e clique em <strong>Aplicar conteúdo</strong>.</li><li>Use <strong>Testar HTML gerado</strong> para conferir o documento que será exportado.</li><li>Clique em <strong>Copiar HTML completo</strong> e cole em um arquivo <code>.html</code>, ou use <strong>Baixar HTML pronto</strong>.</li></ol>
+<p>O HTML completo inclui o conteúdo aplicado, a aparência, o estado de expansão, a seleção e a própria SDK, então funciona offline. Se o navegador não permitir copiar, o editor baixa o arquivo correspondente.</p>
+<p><strong>Copiar integração SDK</strong> gera um trecho menor que depende de <code>contour-menu.js</code>. Ajuste o caminho desse arquivo conforme seu projeto. Os botões de JSON exportam dados, e <strong>Copiar CSS</strong> exporta tokens; esses dois formatos, sozinhos, não renderizam o menu.</p></article>
+<article class="doc-panel doc-page" id="page-testes" data-page="testes" hidden><p class="doc-crumb">Guias</p><h1>Testes e compatibilidade</h1><pre><code data-language="sh">npm test</code></pre>
+<p>Abra <code>tests/browser.html</code> no navegador para os testes de DOM. Eles cobrem seleção e hover nas 12 geometrias, texturas, múltiplas instâncias, eventos, recolhimento, conteúdo como texto, rejeição de dados inválidos e descarte/remontagem.</p>
+<p>Esta versão foi verificada no Chrome. Não contém roteador, persistência automática na SDK nem renderização de HTML nas labels. O editor salva suas preferências localmente e exporta a composição completa. A SDK deixa essas decisões a cargo da aplicação.</p></article>
+<nav class="doc-pager" aria-label="Página anterior e próxima"><a id="pager-prev" class="pager-link prev" href="#"></a><a id="pager-next" class="pager-link next" href="#"></a></nav>
+</div>
+</main>
+</div>
+<div id="site-status" class="site-status" role="status" aria-live="polite"></div>
+<script src="dist/contour-menu.js"></script>
+<script>window.CONTOUR_DOCS={"sections": [{"id": "comece", "title": "COMECE AQUI", "items": [{"id": "visao-geral", "label": "Visão geral"}, {"id": "instalacao", "label": "Instalação", "children": [{"id": "instalacao-arquivos", "label": "Arquivos"}, {"id": "instalacao-cdn", "label": "Pela CDN"}, {"id": "instalacao-npm", "label": "Módulos ES e npm"}]}, {"id": "primeiro-menu", "label": "Primeiro menu"}]}, {"id": "referencia", "title": "REFERÊNCIA", "items": [{"id": "conteudo", "label": "Conteúdo"}, {"id": "api", "label": "API", "children": [{"id": "metodos", "label": "Métodos"}, {"id": "eventos", "label": "Eventos"}]}, {"id": "aparencia", "label": "Aparência", "children": [{"id": "aparencia-opcoes", "label": "Opções"}, {"id": "aparencia-cores", "label": "Cores"}, {"id": "aparencia-geometrias", "label": "Geometrias"}, {"id": "aparencia-texturas", "label": "Texturas"}]}]}, {"id": "guias", "title": "GUIAS", "items": [{"id": "acessibilidade", "label": "Acessibilidade e movimento"}, {"id": "studio", "label": "Studio e exportação"}, {"id": "testes", "label": "Testes e compatibilidade"}]}], "order": ["visao-geral", "instalacao-arquivos", "instalacao-cdn", "instalacao-npm", "primeiro-menu", "conteudo", "metodos", "eventos", "aparencia-opcoes", "aparencia-cores", "aparencia-geometrias", "aparencia-texturas", "acessibilidade", "studio", "testes"], "titles": {"visao-geral": "Visão geral", "primeiro-menu": "Primeiro menu", "instalacao-arquivos": "Arquivos", "instalacao-cdn": "Pela CDN", "instalacao-npm": "Módulos ES e npm", "conteudo": "Conteúdo", "metodos": "Métodos", "eventos": "Eventos", "aparencia-opcoes": "Opções", "aparencia-cores": "Cores", "aparencia-geometrias": "Geometrias", "aparencia-texturas": "Texturas", "acessibilidade": "Acessibilidade e movimento", "studio": "Studio e exportação", "testes": "Testes e compatibilidade"}, "parents": {"instalacao-arquivos": "instalacao", "instalacao-cdn": "instalacao", "instalacao-npm": "instalacao", "metodos": "api", "eventos": "api", "aparencia-opcoes": "aparencia", "aparencia-cores": "aparencia", "aparencia-geometrias": "aparencia", "aparencia-texturas": "aparencia"}};</script>
+<script src="assets/docs.js"></script>
+</body>
+</html>
