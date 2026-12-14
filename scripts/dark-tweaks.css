@@ -1,0 +1,18 @@
+/* Ajustes manuais do tema escuro, aplicados depois do que o gerador produz. */
+:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark] body{background:#0b1512;color:#dbe9e2}
+/* Botões cheios: fundo claro e texto escuro, o inverso do tema claro. */
+:root[data-theme=dark] .product-button:not(.secondary-button),
+:root[data-theme=dark] .site-download,
+:root[data-theme=dark] .studio-section .quiet-button.primary{color:#0b1512}
+:root[data-theme=dark] .product-button:not(.secondary-button):hover,
+:root[data-theme=dark] .site-download:hover{color:#0b1512;background:#e6f4ee;border-color:#e6f4ee}
+:root[data-theme=dark] .capability-icon{background:#173327;color:#83d6bd}
+:root[data-theme=dark] .product-hero h1 em{color:transparent}
+:root[data-theme=dark] .hero-facts span{color:#a9bfb5}
+:root[data-theme=dark] .site-download{background:#cde6de;border-color:#cde6de}
+:root[data-theme=dark] .site-download span{color:#2f5b49}
+:root[data-theme=dark] .skip-link{color:#0b1512}
+:root[data-theme=dark] .quickstart-demo .example-caption small,
+:root[data-theme=dark] .quickstart-demo .example-selection span{color:#8fa597}
+:root[data-theme=dark] .tp-buttons i+i{background:#7b5bd6;border-color:#7b5bd6;color:#fff}

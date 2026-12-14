@@ -3,14 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <title>Contour.js — menus hierárquicos em uma linha</title>
 <meta name="description" content="SDK JavaScript open source para menus hierárquicos desenhados por uma linha contínua. Sem dependências, com TypeScript, 12 geometrias e 16 texturas.">
 <meta property="og:title" content="Contour.js — uma linha, toda a hierarquia">
 <meta property="og:description" content="Menus hierárquicos desenhados por uma linha contínua. JavaScript puro, sem dependências, licença MIT.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>
+/* Tema e idioma antes do primeiro desenho, para não piscar. */
+(function(){var d=document.documentElement;try{var s=localStorage,q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='pt')s.setItem('contour:lang',q);var l=s.getItem('contour:lang');if(l!=='en'&&l!=='pt')l=[].concat(navigator.languages||navigator.language||[]).some(function(x){return /^pt/i.test(x)})?'pt':'en';var t=s.getItem('contour:theme');if(t!=='light'&&t!=='dark')t='system';var dark=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);d.lang=l==='en'?'en':'pt-BR';d.dataset.lang=l;d.dataset.themePref=t;d.dataset.theme=dark?'dark':'light';if(l==='en'){d.classList.add('i18n-pending');setTimeout(function(){d.classList.remove('i18n-pending')},2500)}}catch(e){d.dataset.lang='pt';d.dataset.theme='light'}})();
+</script>
+<style>.i18n-pending body{visibility:hidden}</style>
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/theme-dark.css">
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -31,7 +37,7 @@
 <div class="band band-dark">
 <section class="how-section page-container" id="como-funciona" aria-labelledby="how-title">
 <div class="section-heading"><div><p class="section-index"><b>02</b> Como funciona</p><h2 id="how-title">Do JSON ao traço,<br>em três passos.</h2></div><p>O menu continua sendo HTML de verdade: botões, listas e atributos ARIA. A linha, os fundos e o destaque são camadas SVG por cima, recalculadas a cada mudança.</p></div>
-<figure class="how-figure"><img src="assets/diagram.svg" width="1280" height="640" alt="Diagrama: você descreve o menu em JSON; a SDK valida os dados, mede cada item e desenha três camadas SVG — superfície, interação e linha contínua; eventos select, toggle, hover e layout voltam para a sua aplicação." loading="lazy" decoding="async"></figure>
+<figure class="how-figure"><img src="assets/diagram.svg" data-i18n-src="assets/diagram.en.svg" width="1280" height="640" alt="Diagrama: você descreve o menu em JSON; a SDK valida os dados, mede cada item e desenha três camadas SVG — superfície, interação e linha contínua; eventos select, toggle, hover e layout voltam para a sua aplicação." loading="lazy" decoding="async"></figure>
 <ol class="how-steps">
 <li><strong>Você descreve</strong><span>Seções, itens e filhos em um objeto simples. Ids únicos, textos sempre tratados como texto.</span></li>
 <li><strong>A SDK processa</strong><span>Valida a entrada, mede a altura e o recuo de cada linha visível e gera um único caminho SVG.</span></li>
@@ -104,6 +110,9 @@
 });
 menu.on('select', ({ id }) =&gt; console.log(id));</pre><h3>Conteúdo personalizado</h3><p>Em <strong>Conteúdo do seu menu</strong>, altere o JSON e aplique. Cada seção usa id, title e items. Cada item usa id, label e, opcionalmente, children ou badge. Os ids devem ser únicos.</p><h3>Métodos principais</h3><table><tr><td>setAppearance(config)</td><td>Atualizar cores, textura, linha e animação.</td></tr><tr><td>setSections(sections)</td><td>Substituir o conteúdo do menu.</td></tr><tr><td>select(id)</td><td>Selecionar um item.</td></tr><tr><td>setExpanded(id, true/false)</td><td>Abrir ou recolher um grupo.</td></tr><tr><td>setFilter(texto)</td><td>Buscar preservando os ancestrais.</td></tr><tr><td>getConfig()</td><td>Obter conteúdo, aparência e estado.</td></tr><tr><td>destroy()</td><td>Remover DOM, eventos e observadores.</td></tr></table><p>Eventos: select, toggle e hover. O roteamento de páginas fica a cargo da aplicação, por meio do evento select. O pacote inclui referência completa, tipos TypeScript, exemplos e testes.</p></dialog>
 <script src="dist/contour-menu.js"></script>
+<script src="assets/i18n.en.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/prefs.js"></script>
 <script src="assets/boot.js"></script>
 <script src="assets/studio.js"></script>
 <script src="assets/site.js"></script>

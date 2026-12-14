@@ -3,15 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <title>Documentação · Contour.js</title>
 <meta name="description" content="SDK JavaScript open source para menus hierárquicos desenhados por uma linha contínua. Sem dependências, com TypeScript, 12 geometrias e 16 texturas.">
 <meta property="og:title" content="Contour.js — uma linha, toda a hierarquia">
 <meta property="og:description" content="Menus hierárquicos desenhados por uma linha contínua. JavaScript puro, sem dependências, licença MIT.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>
+/* Tema e idioma antes do primeiro desenho, para não piscar. */
+(function(){var d=document.documentElement;try{var s=localStorage,q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='pt')s.setItem('contour:lang',q);var l=s.getItem('contour:lang');if(l!=='en'&&l!=='pt')l=[].concat(navigator.languages||navigator.language||[]).some(function(x){return /^pt/i.test(x)})?'pt':'en';var t=s.getItem('contour:theme');if(t!=='light'&&t!=='dark')t='system';var dark=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);d.lang=l==='en'?'en':'pt-BR';d.dataset.lang=l;d.dataset.themePref=t;d.dataset.theme=dark?'dark':'light';if(l==='en'){d.classList.add('i18n-pending');setTimeout(function(){d.classList.remove('i18n-pending')},2500)}}catch(e){d.dataset.lang='pt';d.dataset.theme='light'}})();
+</script>
+<style>.i18n-pending body{visibility:hidden}</style>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/docs.css">
+<link rel="stylesheet" href="assets/theme-dark.css">
 </head>
 <body class="docs-page">
 <a class="skip-link" href="#doc-content">Pular para o conteúdo</a>
@@ -29,7 +35,7 @@
 <main class="docs-main" id="doc-content" tabindex="-1">
 <div class="docs-article">
 <article class="doc-panel doc-page" id="page-visao-geral" data-page="visao-geral" hidden><p class="doc-crumb">Comece aqui</p><h1>Visão geral</h1><p class="doc-lead">O Contour desenha menus hierárquicos com uma linha contínua que acompanha o recuo de cada item. Esta documentação é navegada pelo próprio componente: o menu ao lado troca de estilo a cada visita.</p>
-<figure class="doc-figure"><img src="assets/diagram.svg" width="1280" height="640" alt="Diagrama: o JSON entra, a SDK valida, mede e desenha três camadas SVG, e os eventos voltam para a aplicação." loading="lazy"></figure>
+<figure class="doc-figure"><img src="assets/diagram.svg" data-i18n-src="assets/diagram.en.svg" width="1280" height="640" alt="Diagrama: o JSON entra, a SDK valida, mede e desenha três camadas SVG, e os eventos voltam para a aplicação." loading="lazy"></figure>
 <p>Use <strong>Gerar outro estilo</strong> para sortear uma nova combinação de geometria, textura, fundo, movimento e cores. Gostou de uma? <strong>Copiar estilo</strong> leva o objeto <code>appearance</code> pronto para colar no seu projeto.</p>
 <div class="doc-cards"><a href="#instalacao-cdn"><strong>Instalar</strong><span>CDN, npm ou arquivo local</span></a><a href="#primeiro-menu"><strong>Primeiro menu</strong><span>Um exemplo completo para copiar</span></a><a href="#aparencia-opcoes"><strong>Aparência</strong><span>Todas as opções de estilo</span></a></div></article>
 <article class="doc-panel doc-page" id="page-primeiro-menu" data-page="primeiro-menu" hidden><p class="doc-crumb">Comece aqui</p><h1>Primeiro menu</h1><p>Copie <code>dist/contour-menu.js</code> para o projeto. Coloque a inicialização após o elemento de montagem ou aguarde <code>DOMContentLoaded</code>.</p>
@@ -139,6 +145,9 @@ menu.destroy();</code></pre></article>
 </div>
 <div id="site-status" class="site-status" role="status" aria-live="polite"></div>
 <script src="dist/contour-menu.js"></script>
+<script src="assets/i18n.en.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/prefs.js"></script>
 <script>window.CONTOUR_DOCS={"sections": [{"id": "comece", "title": "COMECE AQUI", "items": [{"id": "visao-geral", "label": "Visão geral"}, {"id": "instalacao", "label": "Instalação", "children": [{"id": "instalacao-arquivos", "label": "Arquivos"}, {"id": "instalacao-cdn", "label": "Pela CDN"}, {"id": "instalacao-npm", "label": "Módulos ES e npm"}]}, {"id": "primeiro-menu", "label": "Primeiro menu"}]}, {"id": "referencia", "title": "REFERÊNCIA", "items": [{"id": "conteudo", "label": "Conteúdo"}, {"id": "api", "label": "API", "children": [{"id": "metodos", "label": "Métodos"}, {"id": "eventos", "label": "Eventos"}]}, {"id": "aparencia", "label": "Aparência", "children": [{"id": "aparencia-opcoes", "label": "Opções"}, {"id": "aparencia-cores", "label": "Cores"}, {"id": "aparencia-geometrias", "label": "Geometrias"}, {"id": "aparencia-texturas", "label": "Texturas"}]}]}, {"id": "guias", "title": "GUIAS", "items": [{"id": "acessibilidade", "label": "Acessibilidade e movimento"}, {"id": "studio", "label": "Studio e exportação"}, {"id": "testes", "label": "Testes e compatibilidade"}]}], "order": ["visao-geral", "instalacao-arquivos", "instalacao-cdn", "instalacao-npm", "primeiro-menu", "conteudo", "metodos", "eventos", "aparencia-opcoes", "aparencia-cores", "aparencia-geometrias", "aparencia-texturas", "acessibilidade", "studio", "testes"], "titles": {"visao-geral": "Visão geral", "primeiro-menu": "Primeiro menu", "instalacao-arquivos": "Arquivos", "instalacao-cdn": "Pela CDN", "instalacao-npm": "Módulos ES e npm", "conteudo": "Conteúdo", "metodos": "Métodos", "eventos": "Eventos", "aparencia-opcoes": "Opções", "aparencia-cores": "Cores", "aparencia-geometrias": "Geometrias", "aparencia-texturas": "Texturas", "acessibilidade": "Acessibilidade e movimento", "studio": "Studio e exportação", "testes": "Testes e compatibilidade"}, "parents": {"instalacao-arquivos": "instalacao", "instalacao-cdn": "instalacao", "instalacao-npm": "instalacao", "metodos": "api", "eventos": "api", "aparencia-opcoes": "aparencia", "aparencia-cores": "aparencia", "aparencia-geometrias": "aparencia", "aparencia-texturas": "aparencia"}};</script>
 <script src="assets/docs.js"></script>
 </body>

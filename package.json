@@ -40,7 +40,8 @@
   ],
   "scripts": {
     "build": "node scripts/build-esm.mjs",
+    "build:theme": "node scripts/build-theme.mjs",
     "build:site": "node scripts/build-site.mjs",
-    "test": "node scripts/build-esm.mjs --check && node tests/validation.cjs"
+    "test": "node scripts/build-esm.mjs --check && node scripts/build-theme.mjs --check && node tests/validation.cjs"
   }
 }
