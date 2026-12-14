@@ -16,3 +16,5 @@
 :root[data-theme=dark] .quickstart-demo .example-caption small,
 :root[data-theme=dark] .quickstart-demo .example-selection span{color:#8fa597}
 :root[data-theme=dark] .tp-buttons i+i{background:#7b5bd6;border-color:#7b5bd6;color:#fff}
+:root[data-theme=dark] .doc-icon-grid[data-mode=duotone] .doc-icon{--ic-fill:#245446}
+:root[data-theme=dark] .doc-icon-grid[data-mode=color] .doc-icon{--ic-fill:#5cc7a2;--ic-inner:#0b1512}

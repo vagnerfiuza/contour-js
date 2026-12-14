@@ -1,4 +1,12 @@
-export interface MenuItem { id: string; label: string; children?: MenuItem[]; badge?: string; isNew?: boolean; }
+export type IconName =
+  'home' | 'book' | 'rocket' | 'compass' | 'layers' | 'apps' | 'puzzle' | 'button' | 'form' |
+  'table' | 'chart' | 'settings' | 'user' | 'users' | 'bell' | 'search' | 'star' | 'heart' |
+  'file' | 'folder' | 'code' | 'terminal' | 'palette' | 'image' | 'mail' | 'calendar' | 'lock' |
+  'shield' | 'help' | 'info' | 'check' | 'link' | 'download' | 'cart' | 'tag' | 'flag' |
+  'globe' | 'message' | 'play' | 'box' | 'bookmark' | 'sparkle' | 'bolt' | 'clock' | 'pin' |
+  'database' | 'cloud' | 'shapes' | 'text' | 'list' | 'eye' | 'copy' | 'shuffle' | 'dice';
+export type IconMode = 'none' | 'outline' | 'duotone' | 'color';
+export interface MenuItem { id: string; label: string; icon?: IconName; children?: MenuItem[]; badge?: string; isNew?: boolean; }
 export interface MenuSection { id: string; title: string; items: MenuItem[]; }
 export interface MenuColors { text: string; canvas: string; line: string; accent: string; active: string; outside: string; inside: string; texture: string; }
 export type LineStyle = 'diagonal' | 'square' | 'curve' | 'round' | 'open' | 'closed' | 'chamfer' | 'arc' | 'softdiagonal' | 'dash' | 'dot' | 'focus';
@@ -9,7 +17,7 @@ export interface Appearance {
   side?: 'outside' | 'inside' | 'both'; texture?: Texture; surfaceEnds?: 'follow' | 'square' | 'round' | 'chamfer';
   backgroundStrength?: number; textureScale?: number; weight?: number; contrast?: number; indent?: number; sectionGap?: number;
   width?: number; fontSize?: number; font?: 'sans' | 'system' | 'serif'; density?: 'compact' | 'comfortable' | 'spacious';
-  highlight?: boolean; motion?: 'none' | 'smooth' | 'draw' | 'flow' | 'pulse'; duration?: number; animateMenu?: boolean; zoom?: number;
+  highlight?: boolean; motion?: 'none' | 'smooth' | 'draw' | 'flow' | 'pulse'; duration?: number; animateMenu?: boolean; icons?: IconMode; zoom?: number;
   colors?: Partial<MenuColors>;
 }
 export interface EventMap {
@@ -33,6 +41,8 @@ export class ContourMenu {
   static readonly styles: Array<{id: LineStyle; name: string; short: string; geometry: string}>;
   static readonly textures: Array<[Texture, string]>;
   static readonly backgrounds: Array<[string, string]>;
+  static readonly icons: IconName[];
+  static readonly iconModes: IconMode[];
   static validateSections(sections: MenuSection[]): MenuSection[];
   static validateAppearance(appearance: Appearance): Appearance;
   update(patch: Partial<Pick<MenuOptions, 'sections' | 'appearance' | 'selectedId' | 'expandedIds'>>): this;

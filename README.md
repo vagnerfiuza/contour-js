@@ -24,7 +24,7 @@ The simplest way is to load the script and point it at an element:
       {
         id: 'start',
         title: 'GET STARTED',
-        items: [{ id: 'overview', label: 'Overview' }]
+        items: [{ id: 'overview', label: 'Overview', icon: 'compass' }]
       },
       {
         id: 'library',
@@ -32,16 +32,17 @@ The simplest way is to load the script and point it at an element:
         items: [{
           id: 'components',
           label: 'Components',
+          icon: 'puzzle',
           children: [
-            { id: 'buttons', label: 'Buttons' },
-            { id: 'forms', label: 'Forms', badge: 'New' }
+            { id: 'buttons', label: 'Buttons', icon: 'button' },
+            { id: 'forms', label: 'Forms', icon: 'form', badge: 'New' }
           ]
         }]
       }
     ],
     selectedId: 'overview',
     expandedIds: ['components'],
-    appearance: { style: 'curve', side: 'both', texture: 'micro' }
+    appearance: { style: 'curve', side: 'both', texture: 'micro', icons: 'duotone' }
   });
 
   menu.on('select', ({ id, item }) => {
@@ -90,6 +91,7 @@ type MenuSection = { id: string; title: string; items: MenuItem[] };
 type MenuItem = {
   id: string;
   label: string;
+  icon?: IconName;  // one of the built-in icons, see below
   children?: MenuItem[];
   badge?: string;
   isNew?: boolean; // shows a badge; its default text is "Novo", set `badge` to change it
@@ -132,6 +134,7 @@ Everything is optional. `setAppearance()` merges with what's already configured,
 | `motion` | `smooth` | `none`, `smooth`, `draw`, `flow`, `pulse` |
 | `duration` | `350` | 150 to 900 ms |
 | `animateMenu` | `true` | animates opening/closing groups |
+| `icons` | `outline` | `none`, `outline`, `duotone`, `color` |
 | `zoom` | `1` | 0.75 to 1.5 |
 
 Colors live in `appearance.colors` and must be `#RRGGBB`:
@@ -148,6 +151,19 @@ Colors live in `appearance.colors` and must be `#RRGGBB`:
 | `texture` | `#87a28e` | texture pattern |
 
 Hover is 10% `accent` mixed with 90% `canvas`.
+
+### Icons
+
+Any item can show an icon: set `icon` to one of the built-in names. They're drawn on a 48 grid with a 4-unit stroke and follow the item's text color, including when it's selected. The `icons` option decides how they look, without touching the content:
+
+| `icons` | Looks like |
+|---|---|
+| `none` | no icons, the menu looks as it did before |
+| `outline` | stroke only (default) |
+| `duotone` | stroke plus a soft fill mixed from `accent` and `canvas` |
+| `color` | `accent` fill with inner details in `canvas` |
+
+Available names: `home`, `book`, `rocket`, `compass`, `layers`, `apps`, `puzzle`, `button`, `form`, `table`, `chart`, `settings`, `user`, `users`, `bell`, `search`, `star`, `heart`, `file`, `folder`, `code`, `terminal`, `palette`, `image`, `mail`, `calendar`, `lock`, `shield`, `help`, `info`, `check`, `link`, `download`, `cart`, `tag`, `flag`, `globe`, `message`, `play`, `box`, `bookmark`, `sparkle`, `bolt`, `clock`, `pin`, `database`, `cloud`, `shapes`, `text`, `list`, `eye`, `copy`, `shuffle`, `dice`. The same list is in `ContourMenu.icons`, and the [docs](https://vagnerfiuza.github.io/contour-js/docs.html?lang=en#aparencia-icones) show all of them in each mode. An unknown name fails validation.
 
 If you'd rather not memorize tables, the [Studio](https://vagnerfiuza.github.io/contour-js/?lang=en#studio) lets you try all of this live and copies the code for you.
 

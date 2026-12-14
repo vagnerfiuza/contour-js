@@ -1,6 +1,6 @@
 {
   "name": "contour-menu-sdk",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Menus hierárquicos desenhados por uma linha contínua que acompanha o recuo dos itens. Sem dependências.",
   "license": "MIT",
   "author": "Vagner Fiuza (https://github.com/vagnerfiuza)",

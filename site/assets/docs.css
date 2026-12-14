@@ -68,3 +68,17 @@
   .doc-cards{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.docs-aside,.style-card,.doc-cards a{transition:none}}
+
+/* Botões do estilo com ícone */
+.style-button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn-icon{width:16px;height:16px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+
+/* Página de ícones */
+.doc-icon-modes{justify-content:flex-start;width:max-content;max-width:100%;margin:6px 0 18px}
+.doc-icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:0 0 8px}
+.doc-icon-grid figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 6px 12px;border:1px solid var(--line-soft,#e4ece6);border-radius:10px;background:#fff;color:#35443d}
+.doc-icon-grid figcaption{font:12px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;color:#6b7d72}
+.doc-icon{width:28px;height:28px;fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;--ic-fill:none;--ic-inner:currentColor}
+.doc-icon .ic-o{fill:var(--ic-fill);stroke:currentColor}.doc-icon .ic-l{stroke:currentColor}.doc-icon .ic-i{stroke:var(--ic-inner)}
+.doc-icon-grid[data-mode=duotone] .doc-icon{--ic-fill:#c9e3d8}
+.doc-icon-grid[data-mode=color] .doc-icon{--ic-fill:#26836b;--ic-inner:#fff}

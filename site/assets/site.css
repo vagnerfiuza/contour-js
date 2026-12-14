@@ -267,3 +267,12 @@ body{font-family:var(--font-ui);color:var(--ink);background:#fff;-webkit-font-sm
 .prefs-option:has(input:checked){background:#fff;color:#10241e;box-shadow:0 1px 3px #10241e1f}
 .prefs-option:hover{color:#10241e}
 @media(max-width:730px){.prefs{margin-left:auto}.prefs-button{height:34px;padding:0 10px}}
+
+/* Exemplo: escolha de ícones */
+.icon-modes{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:0 0 14px;padding:3px;border:1px solid #e1e9dc;border-radius:999px;background:#f4f8f2}
+.icon-modes button{background:transparent;border:0;border-radius:999px;color:#71866b;font:inherit;font-size:12px;padding:6px 11px;cursor:pointer}
+.icon-modes button:hover{color:#36533f}
+.icon-modes button[aria-pressed=true]{background:#fff;color:#26533f;box-shadow:0 1px 3px #1b3a2a1f}
+.icon-modes button:focus-visible{outline:2px solid #26836b;outline-offset:1px}
+.tp-buttons i{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.tp-buttons .btn-icon{width:15px;height:15px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
