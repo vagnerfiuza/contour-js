@@ -91,6 +91,7 @@
       motion: pick(['smooth', 'draw', 'flow', 'pulse']),
       duration: between(250, 550, 50),
       animateMenu: true,
+      icons: pick(['none', 'outline', 'outline', 'duotone', 'duotone', 'color', 'color']),
       zoom: 1,
       colors
     };
@@ -99,6 +100,8 @@
   function describe(appearance) {
     const parts = [tr(nameOf(styles, appearance.style)), tr(nameOf(backgrounds, appearance.background))];
     if (appearance.texture !== 'none') parts.push(tr(nameOf(textures, appearance.texture)));
+    const icons = { outline: 'Ícones simples', duotone: 'Ícones duotone', color: 'Ícones coloridos' }[appearance.icons];
+    if (icons) parts.push(tr(icons));
     return parts.join(' · ');
   }
 
@@ -195,6 +198,14 @@
   window.addEventListener('popstate', () => goTo(fromHash() || firstPage));
 
   show(initial, false);
+
+  // ---------- galeria de ícones ----------
+  for (const button of document.querySelectorAll('[data-doc-icons]')) {
+    button.addEventListener('click', () => {
+      document.querySelector('.doc-icon-grid').dataset.mode = button.dataset.docIcons;
+      for (const other of document.querySelectorAll('[data-doc-icons]')) other.setAttribute('aria-pressed', String(other === button));
+    });
+  }
 
   // ---------- controles ----------
   let toastTimer = 0;

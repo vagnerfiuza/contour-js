@@ -18,6 +18,16 @@ assert.equal(theme.colors.active,'#123456');
 assert.equal(theme.colors.canvas,ContourMenu.defaults.colors.canvas);
 const malicious=ContourMenu.validateSections([{id:'safe',title:'Texto',items:[{id:'plain',label:'<script>alert(1)</script>'}]}]);
 assert.equal(malicious[0].items[0].label,'<script>alert(1)</script>');
+const withIcons=ContourMenu.validateSections([{id:'i',title:'Ícones',items:[{id:'i1',label:'Início',icon:'home'},{id:'i2',label:'Sem'}]}]);
+assert.equal(withIcons[0].items[0].icon,'home');
+assert.equal('icon' in withIcons[0].items[1],false);
+assert.throws(()=>ContourMenu.validateSections([{id:'i',title:'Ícones',items:[{id:'i1',label:'X',icon:'naoexiste'}]}]),/cone desconhecido/);
+assert.throws(()=>ContourMenu.validateSections([{id:'i',title:'Ícones',items:[{id:'i1',label:'X',icon:42}]}]));
+assert.ok(ContourMenu.icons.includes('home')&&ContourMenu.icons.length>=50);
+assert.deepEqual(ContourMenu.iconModes,['none','outline','duotone','color']);
+assert.equal(ContourMenu.defaults.icons,'outline');
+assert.equal(ContourMenu.validateAppearance({icons:'duotone'}).icons,'duotone');
+assert.throws(()=>ContourMenu.validateAppearance({icons:'filled'}),/icons/);
 assert.throws(()=>new ContourMenu('#menu',{sections}),/DOM/);
 import('../dist/contour-menu.mjs').then(esm=>{
   assert.equal(esm.default,esm.ContourMenu);

@@ -85,7 +85,10 @@
       store.set('contour:lang', value);
       const url = new URL(location.href);
       url.searchParams.delete('lang');
-      location.replace(url.href);
+      // Com #âncora na URL, location.replace para o mesmo endereço só rola a
+      // página e não recarrega. Atualiza a URL e força o recarregamento.
+      history.replaceState(history.state, '', url.href);
+      location.reload();
     });
   }
 
